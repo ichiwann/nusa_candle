@@ -4,7 +4,7 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <section class="bg-[#FDF9EE] py-8 lg:py-10">
+    <section class="bg-[#FDF9EE] py-8 lg:py-10 animate-fade-in-up" style="animation-delay: 0.25s;">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-2 gap-6 items-center">
                 <!-- Left Content -->
@@ -71,7 +71,7 @@
     </section>
 
     {{-- Produk Unggulan --}}
-    <section class="py-10 bg-[#F7F3E8]">
+    <section class="py-10 bg-[#F7F3E8] animate-fade-in-up" style="animation-delay: 0.5s;">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-7">
                 <p class="text-xs font-semibold uppercase tracking-wider text-[#718078] mb-2">Produk Ikonik Tunggal</p>
@@ -217,7 +217,7 @@
     </section>
 
     {{-- Keunggulan --}}
-    <section id="keunggulan" class="py-10 bg-[#FDF9EE]">
+    <section id="keunggulan" class="py-10 bg-[#FDF9EE] animate-fade-in-up" style="animation-delay: 0.75s;">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-2 gap-6 mb-7">
                 <div>
@@ -312,7 +312,7 @@
     </section>
 
     {{-- Program Loyalitas --}}
-    <section class="py-8 bg-[#F2EEE3]">
+    <section class="py-8 bg-[#F2EEE3] animate-fade-in-up" style="animation-delay: 1s;">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-[#FAF9F6] rounded-2xl p-6 lg:p-8 relative overflow-hidden shadow-sm">
                 <div class="absolute top-0 right-0 w-64 h-64 bg-[#8B1E1E]/5 rounded-full -mr-32 -mt-32"></div>

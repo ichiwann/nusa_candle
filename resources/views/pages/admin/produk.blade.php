@@ -29,7 +29,7 @@
             </button>
         </div>
 
-        <section class="mb-5 grid gap-3 sm:grid-cols-3">
+                <section class="mb-5 grid gap-3 sm:grid-cols-2">
             <article class="min-h-[84px] border border-[#eee8dc] bg-white p-3">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[9px] font-semibold uppercase tracking-[0.08em] text-[#655c54]">Total Produk</p>
@@ -42,21 +42,7 @@
                 </div>
                 <p class="mt-1 flex items-baseline gap-2 text-[#25211e]">
                     <span class="text-2xl font-bold leading-none">{{ number_format($totalProduk) }}</span>
-                    <span class="text-[10px] font-semibold tracking-wide text-[#3d7951]">Desain</span>
-                </p>
-            </article>
-            <article class="min-h-[84px] border border-[#eee8dc] bg-white p-3">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-[9px] font-semibold uppercase tracking-[0.08em] text-[#655c54]">Stok Aroma Apel</p>
-                    <svg class="h-4 w-4 text-[#3d7951]" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="4" y="4" width="16" height="16" rx="1" />
-                        <path stroke-linecap="round" d="M8 8h8M8 12h8M8 16h4" />
-                    </svg>
-                </div>
-                <p class="mt-1 flex items-baseline gap-2 text-[#25211e]">
-                    <span class="text-2xl font-bold leading-none">{{ number_format($totalStok) }}</span>
-                    <span class="text-[10px] text-[#655c54]">Pcs Total</span>
+                    <span class="text-[10px] font-semibold tracking-wide text-[#3d7951]">Pcs</span>
                 </p>
             </article>
             <article class="min-h-[84px] border border-[#eee8dc] bg-white p-3">
@@ -301,7 +287,7 @@
                             <div class="relative grid aspect-[4/3] place-items-center">
                                 <span
                                     class="absolute left-3 top-3 z-10 rounded bg-[#103a2a] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-wide text-white">
-                                    Jar Kaca Amber · 250 g
+                                    Gelas Kaca Bening
                                 </span>
                                 <img id="detail-produk-gambar" src="" alt=""
                                     class="hidden h-full w-full object-contain p-4">
@@ -535,21 +521,14 @@
                     </label>
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
+                                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
                         <label for="nama_produk"
                             class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.13em] text-[#52645a]">Nama
                             Produk</label>
                         <input type="text" name="nama_produk" id="nama_produk" required
                             class="w-full rounded-md border border-[#d9d4c6] bg-[#f7f4e9] px-3 py-2.5 text-sm text-[#2c1810] outline-none transition placeholder:text-[#9b9485] focus:border-[#64835d] focus:ring-1 focus:ring-[#64835d]/20"
                             placeholder="NusaCandle - Lilin Aroma Terapi...">
-                    </div>
-                    <div>
-                        <label for="sku-display"
-                            class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.13em] text-[#52645a]">Kode
-                            Produk (SKU)</label>
-                        <input type="text" id="sku-display" readonly value="Dibuat otomatis saat disimpan"
-                            class="w-full rounded-md border border-[#e5dfd1] bg-[#f2efe5] px-3 py-2.5 text-sm text-[#718078] outline-none">
                     </div>
                     <div>
                         <label for="harga"
@@ -567,31 +546,6 @@
                             class="w-full rounded-md border border-[#d9d4c6] bg-[#f7f4e9] px-3 py-2.5 text-sm text-[#2c1810] outline-none transition placeholder:text-[#9b9485] focus:border-[#64835d] focus:ring-1 focus:ring-[#64835d]/20"
                             placeholder="150">
                     </div>
-                    <div>
-                        <label for="ukuran-display"
-                            class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.13em] text-[#52645a]">Ukuran
-                            / Format Kemasan</label>
-                        <input type="text" id="ukuran-display" readonly value="Jar Kaca Amber 250g (~45 Jam)"
-                            class="w-full rounded-md border border-[#e5dfd1] bg-[#f2efe5] px-3 py-2.5 text-sm text-[#52645a] outline-none">
-                    </div>
-                    <div>
-                        <p class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.13em] text-[#52645a]">Aroma
-                            Botani (Terkunci)</p>
-                        <div class="flex h-[42px] items-center gap-2 rounded-md border border-[#e5dfd1] bg-[#f2efe5] px-3">
-                            <span id="aroma-display" class="min-w-0 flex-1 text-sm font-medium text-[#52645a]">Aroma
-                                Apel</span>
-                            <span class="shrink-0 rounded bg-[#e0eee2] px-2 py-1 text-[9px] font-bold text-[#3d7951]">KHAS
-                                APEL MALANG</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <label for="deskripsi-display"
-                        class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.13em] text-[#52645a]">Deskripsi
-                        Produk Resmi</label>
-                    <textarea id="deskripsi-display" readonly rows="3"
-                        class="w-full resize-none rounded-md border border-[#e5dfd1] bg-[#f2efe5] px-3 py-2.5 text-xs leading-relaxed text-[#52645a] outline-none">Diramu dari 100% soy wax nabati murni dan minyak atsiri apel segar panen petani lokal Bumiaji Kota Batu. Bebas jelaga hitam dan menenangkan saluran pernapasan.</textarea>
                 </div>
 
                 <div class="flex justify-end gap-3 pt-1">
@@ -617,7 +571,6 @@
             const form = document.getElementById('produk-form');
             form.reset();
             document.getElementById('form-method').value = 'POST';
-            document.getElementById('sku-display').value = 'Dibuat otomatis saat disimpan';
             document.getElementById('edit-mode-badge').classList.add('hidden');
             document.getElementById('submit-button-label').textContent = 'Simpan Produk';
             document.getElementById('preview-container').classList.add('hidden');
@@ -636,7 +589,6 @@
             document.getElementById('nama_produk').value = produk.nama_produk;
             document.getElementById('stok').value = produk.stok;
             document.getElementById('harga').value = produk.harga;
-            document.getElementById('sku-display').value = `ID Produk #${produk.id_produk}`;
             document.getElementById('edit-mode-badge').classList.remove('hidden');
             document.getElementById('submit-button-label').textContent = 'Simpan';
 

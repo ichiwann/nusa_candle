@@ -55,14 +55,12 @@ class ProdukController extends Controller
 
         // 4. Statistik untuk Cards
         $totalProduk = Produk::count();
-        $totalStok = Produk::sum('stok');
 
         $produkTerjual = 50;
 
         return view('pages.admin.produk', compact(
             'produks',
             'totalProduk',
-            'totalStok',
             'produkTerjual'
         ));
     }

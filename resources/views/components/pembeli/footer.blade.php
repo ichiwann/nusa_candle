@@ -76,7 +76,7 @@
             <!-- Studio & Kontak -->
             <div>
                 <h4 class="font-semibold text-[#2C1810] mb-4">Studio & Kontak</h4>
-                <p class="text-sm text-[#718078] mb-3">Jl. Oro-Oro Ombo No. 18, Batu, Malang Raya, Jawa Timur 65316</p>
+                <p class="text-sm text-[#718078] mb-3">Jl. ki Ageng Gribig No. 28,Madyopuro,Kecamatan Kedungkandang,Kota Malang,Jawa Timur 65139</p>
                 <ul class="space-y-2 text-sm text-[#718078]">
                     <li class="flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -108,12 +108,11 @@
         </div>
 
         <div class="border-t border-gray-200 mt-8 pt-6 flex flex-wrap items-center justify-between gap-4">
-            <p class="text-xs text-[#718078]">© 2024 NusaCandle Indonesia. Menghadirkan ketenangan alam Malang ke dalam
-                hunian Anda.</p>
+            <p class="text-xs text-[#718078]">© 2026 NusaCandle Kelompok2. Menghadirkan ketenangan alam Malang ke dalam hunian Anda.</p>
             <div class="flex items-center gap-4 text-xs text-[#718078]">
-                <a href="#" class="hover:text-[#8B1E1E]">Kebijakan Privasi</a>
-                <a href="#" class="hover:text-[#8B1E1E]">Syarat & Ketentuan</a>
-                <a href="#" class="hover:text-[#8B1E1E]">Sertifikasi Uji Aroma</a>
+                <span>Kebijakan Privasi</span>
+                <span>Syarat & Ketentuan</span>
+                <span>Sertifikasi Uji Aroma</span>
             </div>
         </div>
     </div>
