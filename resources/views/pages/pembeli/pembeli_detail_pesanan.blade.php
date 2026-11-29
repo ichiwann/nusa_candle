@@ -4,7 +4,6 @@
 
 @section('content')
     @php
-        $isPreview = $isPreview ?? false;
         $transaksi = $pesanan->transaksi->first();
         $totalHargaProduk = $pesanan->detailPesanan->sum(fn($detail) => $detail->harga_satuan * $detail->jumlah);
         $totalItem = $pesanan->detailPesanan->sum('jumlah');
@@ -71,13 +70,6 @@
                     {{ $pesanan->status_label }}
                 </span>
             </header>
-
-            @if ($isPreview)
-                <div class="mb-3 rounded-lg border border-[#eddfb8] bg-[#fff9e8] px-3 py-2 text-[8px] text-[#796d5d] sm:text-[9px]"
-                    role="note">
-                    Ini pratinjau pesanan contoh. Informasi ini tidak tersimpan dan bukan pesanan untuk pembayaran.
-                </div>
-            @endif
 
             @if ($pesanan->status_pesanan === 'dibatalkan')
                 <div class="mb-3 rounded-lg border border-[#edcaca] bg-[#fff1f1] px-3 py-2 text-[9px] text-[#8B1E1E]"
@@ -313,16 +305,14 @@
                                 <span
                                     class="font-semibold text-[#2C1810]">Rp{{ number_format($totalHargaProduk, 0, ',', '.') }}</span>
                             </div>
-                            @unless ($isPreview)
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-[#796d5d]">Ongkos Kirim</span>
-                                    <span class="font-semibold text-[#2C1810]">Rp15.000</span>
-                                </div>
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-[#796d5d]">Kemasan & Pelindung</span>
-                                    <span class="font-semibold text-[#2C1810]">Rp5.000</span>
-                                </div>
-                            @endunless
+                            <div class="flex justify-between gap-2">
+                                <span class="text-[#796d5d]">Ongkos Kirim</span>
+                                <span class="font-semibold text-[#2C1810]">Rp15.000</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-[#796d5d]">Kemasan & Pelindung</span>
+                                <span class="font-semibold text-[#2C1810]">Rp5.000</span>
+                            </div>
                         </div>
                         <div class="flex items-center justify-between gap-2 pt-2">
                             <span class="text-[8px] font-semibold text-[#796d5d] sm:text-[9px]">Total Tagihan</span>
@@ -331,122 +321,114 @@
                         </div>
                     </section>
 
-                                        <section class="rounded-lg border border-[#e8dfcf] bg-white p-3 shadow-sm sm:p-4">
+                    <section class="rounded-lg border border-[#e8dfcf] bg-white p-3 shadow-sm sm:p-4">
                         <h2 class="mb-2 font-display text-[11px] font-bold text-[#2C1810] sm:text-xs">Tindakan Pesanan</h2>
                         <div class="space-y-1.5">
-                            @if ($isPreview)
-                                <p
-                                    class="rounded-md bg-[#faf7ed] px-2.5 py-2 text-[8px] leading-relaxed text-[#796d5d] sm:text-[9px]">
-                                    Tindakan pembayaran tidak tersedia untuk pesanan contoh.
-                                </p>
-                            @else
-                                @if ($pesanan->status_pesanan === 'menunggu_pembayaran' && $transaksi)
-                                    <a href="{{ route('pembeli.transaksi.show', $transaksi->id_transaksi) }}"
-                                        class="flex w-full items-center justify-center gap-1.5 rounded-md bg-[#8B1E1E] px-2.5 py-2 text-[8px] font-semibold text-white transition hover:bg-[#6B1515] sm:text-[9px]">
+                            @if ($pesanan->status_pesanan === 'menunggu_pembayaran' && $transaksi)
+                                <a href="{{ route('pembeli.transaksi.show', $transaksi->id_transaksi) }}"
+                                    class="flex w-full items-center justify-center gap-1.5 rounded-md bg-[#8B1E1E] px-2.5 py-2 text-[8px] font-semibold text-white transition hover:bg-[#6B1515] sm:text-[9px]">
+                                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                    </svg>
+                                    Upload Bukti Pembayaran
+                                </a>
+
+                            @elseif ($pesanan->status_pesanan === 'dikirim')
+                                <div class="rounded-md border border-[#cfe3c7] bg-[#edf6e9] p-2.5">
+                                    <p class="text-[8px] font-semibold text-[#276236]">Pesanan sedang dalam perjalanan
+                                        🚚</p>
+                                    <p class="mt-0.5 text-[7px] leading-relaxed text-[#47784a]">Kalau lilin sudah
+                                        sampai dan sesuai, selesaikan pesanan lewat tombol di bawah.</p>
+                                </div>
+                                <form action="{{ route('pembeli.pesanan.selesai', $pesanan->id_pesanan) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Pastikan pesanan sudah benar-benar diterima. Selesaikan pesanan ini?')">
+                                    @csrf
+                                    <button type="submit"
+                                        class="flex w-full items-center justify-center gap-1.5 rounded-md bg-[#2E7D32] px-2.5 py-2 text-[8px] font-semibold text-white transition hover:bg-[#256428] sm:text-[9px]">
+                                        ✓ Konfirmasi Pesanan Diterima
+                                    </button>
+                                </form>
+                                @if ($transaksi && $transaksi->metode_pembayaran === 'cod')
+                                    <p class="text-[7px] leading-relaxed text-[#796d5d]">COD: pastikan Anda sudah
+                                        membayar tunai ke kurir sebelum menyelesaikan pesanan.</p>
+                                @endif
+
+                            @elseif ($pesanan->status_pesanan === 'diproses')
+                                <form action="{{ route('pembeli.pesanan.selesai', $pesanan->id_pesanan) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Pastikan pesanan sudah benar-benar diterima. Selesaikan pesanan ini?')">
+                                    @csrf
+                                    <button type="submit"
+                                        class="flex w-full items-center justify-center gap-1.5 rounded-md bg-[#8B1E1E] px-2.5 py-2.5 text-[8px] font-semibold text-white transition hover:bg-[#6B1515] sm:text-[9px]">
                                         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor"
                                             viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                                         </svg>
-                                        Upload Bukti Pembayaran
-                                    </a>
+                                        Konfirmasi Pesanan Diterima
+                                    </button>
+                                </form>
 
-                                @elseif ($pesanan->status_pesanan === 'dikirim')
-                                    <div class="rounded-md border border-[#cfe3c7] bg-[#edf6e9] p-2.5">
-                                        <p class="text-[8px] font-semibold text-[#276236]">Pesanan sedang dalam perjalanan
-                                            🚚</p>
-                                        <p class="mt-0.5 text-[7px] leading-relaxed text-[#47784a]">Kalau lilin sudah
-                                            sampai dan sesuai, selesaikan pesanan lewat tombol di bawah.</p>
-                                    </div>
-                                    <form action="{{ route('pembeli.pesanan.selesai', $pesanan->id_pesanan) }}"
-                                        method="POST"
-                                        onsubmit="return confirm('Pastikan pesanan sudah benar-benar diterima. Selesaikan pesanan ini?')">
-                                        @csrf
-                                        <button type="submit"
-                                            class="flex w-full items-center justify-center gap-1.5 rounded-md bg-[#2E7D32] px-2.5 py-2 text-[8px] font-semibold text-white transition hover:bg-[#256428] sm:text-[9px]">
-                                            ✓ Konfirmasi Pesanan Diterima
-                                        </button>
-                                    </form>
-                                    @if ($transaksi && $transaksi->metode_pembayaran === 'cod')
-                                        <p class="text-[7px] leading-relaxed text-[#796d5d]">COD: pastikan Anda sudah
-                                            membayar tunai ke kurir sebelum menyelesaikan pesanan.</p>
-                                    @endif
+                                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+                                    class="flex w-full items-center justify-center gap-1.5 rounded-md border border-[#e5dccb] bg-[#f5f0e5] px-2.5 py-2 text-[8px] font-semibold text-[#276236] transition hover:bg-[#ece5d6] sm:text-[9px]">
+                                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                                    </svg>
+                                    Hubungi Penjual via WhatsApp
+                                </a>
 
-                                @elseif ($pesanan->status_pesanan === 'diproses')
-                                    {{-- ✅ Layout sesuai desain untuk status DIPROSES --}}
-                                    <form action="{{ route('pembeli.pesanan.selesai', $pesanan->id_pesanan) }}"
-                                        method="POST"
-                                        onsubmit="return confirm('Pastikan pesanan sudah benar-benar diterima. Selesaikan pesanan ini?')">
-                                        @csrf
-                                        <button type="submit"
-                                            class="flex w-full items-center justify-center gap-1.5 rounded-md bg-[#8B1E1E] px-2.5 py-2.5 text-[8px] font-semibold text-white transition hover:bg-[#6B1515] sm:text-[9px]">
-                                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                                            </svg>
-                                            Konfirmasi Pesanan Diterima
-                                        </button>
-                                    </form>
+                                <button type="button" disabled
+                                    class="flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-md px-2.5 py-2 text-[8px] font-semibold text-[#a99c8b] sm:text-[9px]">
+                                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Batalkan Pesanan
+                                </button>
+                                <p class="text-center text-[7px] leading-relaxed text-[#796d5d] sm:text-[8px]">
+                                    *Pesanan tidak dapat dibatalkan karena paket sudah diproses dan diserahkan ke
+                                    pihak ekspedisi J&amp;T.
+                                </p>
+                            @endif
 
-                                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
-                                        class="flex w-full items-center justify-center gap-1.5 rounded-md border border-[#e5dccb] bg-[#f5f0e5] px-2.5 py-2 text-[8px] font-semibold text-[#276236] transition hover:bg-[#ece5d6] sm:text-[9px]">
-                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                            aria-hidden="true">
+                            {{-- ✅ Batalkan aktif HANYA saat menunggu pembayaran --}}
+                            @if ($pesanan->status_pesanan === 'menunggu_pembayaran')
+                                <form action="{{ route('pembeli.pesanan.batalkan', $pesanan->id_pesanan) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Batalkan pesanan ini? Stok akan dikembalikan dan pesanan tidak dapat dipulihkan.')">
+                                    @csrf
+                                    <button type="submit"
+                                        class="flex w-full items-center justify-center gap-1.5 rounded-md border border-[#edcaca] bg-[#fff1f1] px-2.5 py-2 text-[8px] font-semibold text-[#8B1E1E] transition hover:bg-[#fbe3e3] sm:text-[9px]">
+                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                                        </svg>
-                                        Hubungi Penjual via WhatsApp
-                                    </a>
-
-                                    <button type="button" disabled
-                                        class="flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-md px-2.5 py-2 text-[8px] font-semibold text-[#a99c8b] sm:text-[9px]">
-                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                            aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                d="M6 18L18 6M6 6l12 12" />
                                         </svg>
                                         Batalkan Pesanan
                                     </button>
-                                    <p class="text-center text-[7px] leading-relaxed text-[#796d5d] sm:text-[8px]">
-                                        *Pesanan tidak dapat dibatalkan karena paket sudah diproses dan diserahkan ke
-                                        pihak ekspedisi J&amp;T.
-                                    </p>
-                                @endif
+                                </form>
+                                <p class="text-[7px] leading-relaxed text-[#796d5d]">
+                                    Pesanan hanya dapat dibatalkan selagi belum dikonfirmasi / diproses penjual.
+                                </p>
+                            @endif
 
-                                {{-- ✅ Batalkan aktif HANYA saat menunggu pembayaran --}}
-                                @if ($pesanan->status_pesanan === 'menunggu_pembayaran')
-                                    <form action="{{ route('pembeli.pesanan.batalkan', $pesanan->id_pesanan) }}"
-                                        method="POST"
-                                        onsubmit="return confirm('Batalkan pesanan ini? Stok akan dikembalikan dan pesanan tidak dapat dipulihkan.')">
-                                        @csrf
-                                        <button type="submit"
-                                            class="flex w-full items-center justify-center gap-1.5 rounded-md border border-[#edcaca] bg-[#fff1f1] px-2.5 py-2 text-[8px] font-semibold text-[#8B1E1E] transition hover:bg-[#fbe3e3] sm:text-[9px]">
-                                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M6 18L18 6M6 6l12 12" />
-                                            </svg>
-                                            Batalkan Pesanan
-                                        </button>
-                                    </form>
-                                    <p class="text-[7px] leading-relaxed text-[#796d5d]">
-                                        Pesanan hanya dapat dibatalkan selagi belum dikonfirmasi / diproses penjual.
-                                    </p>
-                                @endif
-
-                                {{-- ✅ WhatsApp umum (diproses sudah punya sendiri di atas, jadi skip) --}}
-                                @if ($pesanan->status_pesanan !== 'diproses')
-                                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
-                                        class="flex w-full items-center justify-center gap-1.5 rounded-md border border-[#cfe3c7] bg-[#edf6e9] px-2.5 py-2 text-[8px] font-semibold text-[#276236] transition hover:bg-[#e2f0dc] sm:text-[9px]">
-                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                            aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                                        </svg>
-                                        Hubungi Penjual via WhatsApp
-                                    </a>
-                                @endif
+                            {{-- ✅ WhatsApp umum (diproses sudah punya sendiri di atas, jadi skip) --}}
+                            @if ($pesanan->status_pesanan !== 'diproses')
+                                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+                                    class="flex w-full items-center justify-center gap-1.5 rounded-md border border-[#cfe3c7] bg-[#edf6e9] px-2.5 py-2 text-[8px] font-semibold text-[#276236] transition hover:bg-[#e2f0dc] sm:text-[9px]">
+                                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                                    </svg>
+                                    Hubungi Penjual via WhatsApp
+                                </a>
                             @endif
 
                             <a href="{{ route('pembeli.pesanan.index') }}"

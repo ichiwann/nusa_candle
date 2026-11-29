@@ -3,47 +3,6 @@
 @section('title', 'Pesanan Saya - NusaCandle')
 
 @section('content')
-    @php
-        $showDemoOrders = $pesananAktif->isEmpty() && $riwayatPesanan->isEmpty() && !request()->filled('search');
-        $makeDemoDetail = fn(int $quantity) => (object) [
-            'produk' => (object) [
-                'nama_produk' => 'NusaCandle - Lilin Aroma Terapi Aroma Apel',
-                'gambar' => null,
-            ],
-            'jumlah' => $quantity,
-            'harga_satuan' => 89000,
-        ];
-        $makeDemoOrder = function (
-            int $id,
-            string $date,
-            string $status,
-            string $label,
-            string $color,
-            int $quantity,
-        ) use ($makeDemoDetail) {
-            return (object) [
-                'id_pesanan' => $id,
-                'created_at' => \Illuminate\Support\Carbon::parse($date)->locale('id'),
-                'status_pesanan' => $status,
-                'status_label' => $label,
-                'status_color' => $color,
-                'total_harga' => 89000 * $quantity,
-                'detailPesanan' => collect([$makeDemoDetail($quantity)]),
-            ];
-        };
-        $pesananAktifTampilan = $showDemoOrders
-            ? collect([
-                $makeDemoOrder(8841, '2024-10-24', 'dikirim', 'Dalam Perjalanan', 'bg-[#e8f2e2] text-[#2E7D32]', 2),
-                $makeDemoOrder(8820, '2024-10-25', 'diproses', 'Sedang Diproses', 'bg-[#f8e6e5] text-[#8B1E1E]', 1),
-            ])
-            : $pesananAktif;
-        $riwayatPesananTampilan = $showDemoOrders
-            ? collect([
-                $makeDemoOrder(7102, '2024-09-12', 'selesai', 'Selesai', 'bg-[#e8f2e2] text-[#2E7D32]', 1),
-                $makeDemoOrder(6510, '2024-08-08', 'selesai', 'Selesai', 'bg-[#e8f2e2] text-[#2E7D32]', 3),
-            ])
-            : $riwayatPesanan;
-    @endphp
     <div class="bg-[#faf7ed] animate-fade-in-up" style="animation-delay: 0.1s">
         <header class="bg-[#faf7ed]">
             <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
@@ -87,16 +46,13 @@
                         Pesanan Aktif
                     </h2>
                     <span class="text-[8px] text-[#718078] sm:text-[9px]">
-                        {{ $pesananAktifTampilan->count() }} Pesanan Berjalan
-                        @if ($showDemoOrders)
-                            <span class="font-semibold text-[#8B1E1E]"> · Contoh</span>
-                        @endif
+                        {{ $pesananAktif->count() }} Pesanan Berjalan
                     </span>
                 </div>
 
-                @if ($pesananAktifTampilan->count() > 0)
+                @if ($pesananAktif->count() > 0)
                     <div class="space-y-2.5">
-                        @foreach ($pesananAktifTampilan as $pesanan)
+                        @foreach ($pesananAktif as $pesanan)
                             <div class="overflow-hidden rounded-lg border border-[#eee8dc] bg-white shadow-sm">
                                 {{-- Header Card --}}
                                 <div
@@ -178,7 +134,7 @@
 
                                 {{-- Footer Card --}}
                                 <div class="flex justify-end border-t border-[#f1ece2] bg-[#faf7ed] px-3 py-2 sm:px-4">
-                                    <a href="{{ $showDemoOrders ? route('pembeli.pesanan.preview', $pesanan->id_pesanan) : route('pembeli.pesanan.show', $pesanan->id_pesanan) }}"
+                                    <a href="{{ route('pembeli.pesanan.show', $pesanan->id_pesanan) }}"
                                         class="inline-flex items-center gap-1.5 rounded-md border border-[#e7dfd1] bg-white px-2.5 py-1.5 text-[8px] font-semibold text-[#2C1810] transition hover:border-[#8B1E1E] hover:text-[#8B1E1E] sm:text-[9px]">
                                         <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                                             aria-hidden="true">
@@ -193,6 +149,37 @@
                             </div>
                         @endforeach
                     </div>
+
+                    {{-- ✅ Pagination Pesanan Aktif --}}
+                    @if ($pesananAktif->hasPages())
+                        <nav class="mt-4 flex items-center justify-center gap-1.5" aria-label="Pagination pesanan aktif">
+                            @if ($pesananAktif->onFirstPage())
+                                <span
+                                    class="inline-flex cursor-not-allowed items-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] px-3 py-1.5 text-[11px] font-semibold text-[#c4b8a8]">Previous</span>
+                            @else
+                                <a href="{{ $pesananAktif->previousPageUrl() }}"
+                                    class="inline-flex items-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] px-3 py-1.5 text-[11px] font-semibold text-[#8B1E1E] transition hover:bg-[#fce4ec]">Previous</a>
+                            @endif
+
+                            @foreach ($pesananAktif->getUrlRange(1, $pesananAktif->lastPage()) as $page => $url)
+                                @if ($page == $pesananAktif->currentPage())
+                                    <span
+                                        class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#8B1E1E] text-[11px] font-bold text-white">{{ $page }}</span>
+                                @else
+                                    <a href="{{ $url }}"
+                                        class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] text-[11px] font-semibold text-[#8B1E1E] transition hover:bg-[#fce4ec]">{{ $page }}</a>
+                                @endif
+                            @endforeach
+
+                            @if ($pesananAktif->hasMorePages())
+                                <a href="{{ $pesananAktif->nextPageUrl() }}"
+                                    class="inline-flex items-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] px-3 py-1.5 text-[11px] font-semibold text-[#8B1E1E] transition hover:bg-[#fce4ec]">Next</a>
+                            @else
+                                <span
+                                    class="inline-flex cursor-not-allowed items-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] px-3 py-1.5 text-[11px] font-semibold text-[#c4b8a8]">Next</span>
+                            @endif
+                        </nav>
+                    @endif
                 @else
                     {{-- Empty State --}}
                     <div class="rounded-lg border border-[#eee8dc] bg-white p-6 text-center sm:p-8">
@@ -225,15 +212,12 @@
                     </h2>
                     <span class="text-[8px] text-[#718078] sm:text-[9px]">
                         Selesai &amp; Dibatalkan
-                        @if ($showDemoOrders)
-                            <span class="font-semibold text-[#8B1E1E]"> · Contoh</span>
-                        @endif
                     </span>
                 </div>
 
-                @if ($riwayatPesananTampilan->count() > 0)
+                @if ($riwayatPesanan->count() > 0)
                     <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                        @foreach ($riwayatPesananTampilan as $pesanan)
+                        @foreach ($riwayatPesanan as $pesanan)
                             <div class="overflow-hidden rounded-lg border border-[#eee8dc] bg-white shadow-sm">
                                 {{-- Header --}}
                                 <div class="flex items-center justify-between gap-2 border-b border-[#f1ece2] px-3 py-2">
@@ -309,7 +293,7 @@
                                         </div>
                                     </div>
                                     <div class="flex gap-1.5">
-                                        <a href="{{ $showDemoOrders ? route('pembeli.pesanan.preview', $pesanan->id_pesanan) : route('pembeli.pesanan.show', $pesanan->id_pesanan) }}"
+                                        <a href="{{ route('pembeli.pesanan.show', $pesanan->id_pesanan) }}"
                                             class="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-[#e7dfd1] bg-white px-2 py-1.5 text-[7px] font-semibold text-[#2C1810] transition hover:border-[#8B1E1E] hover:text-[#8B1E1E] sm:text-[8px]">
                                             <svg class="h-3 w-3" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24" aria-hidden="true">
@@ -320,34 +304,56 @@
                                             </svg>
                                             Lihat Detail
                                         </a>
-                                        @if ($showDemoOrders)
-                                            <button type="button" disabled title="Contoh pesanan"
-                                                class="inline-flex flex-1 cursor-not-allowed items-center justify-center gap-1 rounded-md bg-[#8B1E1E] px-2 py-1.5 text-[7px] font-semibold text-white opacity-60 sm:text-[8px]">
-                                            @else
-                                                <form
-                                                    action="{{ route('pembeli.pesanan.reorder', $pesanan->id_pesanan) }}"
-                                                    method="POST">
-                                                    @csrf
-                                                    <button type="submit"
-                                                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-md bg-[#8B1E1E] px-2 py-1.5 text-[7px] font-semibold text-white transition hover:bg-[#6B1515] sm:text-[8px]">
-                                        @endif
-                                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                            aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                                        </svg>
-                                        Beli Lagi
-                                        @if ($showDemoOrders)
+                                        <form action="{{ route('pembeli.pesanan.reorder', $pesanan->id_pesanan) }}"
+                                            method="POST">
+                                            @csrf
+                                            <button type="submit"
+                                                class="inline-flex flex-1 items-center justify-center gap-1 rounded-md bg-[#8B1E1E] px-2 py-1.5 text-[7px] font-semibold text-white transition hover:bg-[#6B1515] sm:text-[8px]">
+                                                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                                    aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                                </svg>
+                                                Beli Lagi
                                             </button>
-                                        @else
-                                            </button>
-                                            </form>
-                                        @endif
+                                        </form>
                                     </div>
                                 </div>
                             </div>
                         @endforeach
                     </div>
+
+                    {{-- ✅ Pagination Riwayat --}}
+                    @if ($riwayatPesanan->hasPages())
+                        <nav class="mt-4 flex items-center justify-center gap-1.5"
+                            aria-label="Pagination riwayat pesanan">
+                            @if ($riwayatPesanan->onFirstPage())
+                                <span
+                                    class="inline-flex cursor-not-allowed items-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] px-3 py-1.5 text-[11px] font-semibold text-[#c4b8a8]">Previous</span>
+                            @else
+                                <a href="{{ $riwayatPesanan->previousPageUrl() }}"
+                                    class="inline-flex items-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] px-3 py-1.5 text-[11px] font-semibold text-[#8B1E1E] transition hover:bg-[#fce4ec]">Previous</a>
+                            @endif
+
+                            @foreach ($riwayatPesanan->getUrlRange(1, $riwayatPesanan->lastPage()) as $page => $url)
+                                @if ($page == $riwayatPesanan->currentPage())
+                                    <span
+                                        class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#8B1E1E] text-[11px] font-bold text-white">{{ $page }}</span>
+                                @else
+                                    <a href="{{ $url }}"
+                                        class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] text-[11px] font-semibold text-[#8B1E1E] transition hover:bg-[#fce4ec]">{{ $page }}</a>
+                                @endif
+                            @endforeach
+
+                            @if ($riwayatPesanan->hasMorePages())
+                                <a href="{{ $riwayatPesanan->nextPageUrl() }}"
+                                    class="inline-flex items-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] px-3 py-1.5 text-[11px] font-semibold text-[#8B1E1E] transition hover:bg-[#fce4ec]">Next</a>
+                            @else
+                                <span
+                                    class="inline-flex cursor-not-allowed items-center rounded-md border border-[#e8dfd1] bg-[#f5f0e2] px-3 py-1.5 text-[11px] font-semibold text-[#c4b8a8]">Next</span>
+                            @endif
+                        </nav>
+                    @endif
                 @else
                     <div class="rounded-lg border border-[#eee8dc] bg-white p-6 text-center sm:p-8">
                         <svg class="mx-auto mb-3 h-12 w-12 text-[#c8bda9]" fill="none" stroke="currentColor"
@@ -362,5 +368,4 @@
             </section>
         </div>
     </div>
-
 @endsection

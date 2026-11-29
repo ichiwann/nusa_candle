@@ -71,17 +71,17 @@
     </section>
 
     {{-- Produk Unggulan --}}
-    <section class="py-10 bg-[#F7F3E8] animate-fade-in-up" style="animation-delay: 0.5s;">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-7">
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#718078] mb-2">Produk Ikonik Tunggal</p>
-                <h2 class="font-display text-3xl font-bold text-[#2C1810] mb-3">Karya Masterpiece Kami</h2>
-                <p class="text-sm text-[#718078] max-w-2xl mx-auto">Satu formula sempurna yang kami sempurnakan dari sari
-                    apel
-                    manalagi dan apel anna Malang pilihan.</p>
-            </div>
+    @if ($produkUnggulan)
+        <section class="py-10 bg-[#F7F3E8] animate-fade-in-up" style="animation-delay: 0.5s;">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-7">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[#718078] mb-2">Produk Ikonik Tunggal</p>
+                    <h2 class="font-display text-3xl font-bold text-[#2C1810] mb-3">Karya Masterpiece Kami</h2>
+                    <p class="text-sm text-[#718078] max-w-2xl mx-auto">Satu formula sempurna yang kami sempurnakan dari sari
+                        apel
+                        manalagi dan apel anna Malang pilihan.</p>
+                </div>
 
-            @if ($produkUnggulan)
                 <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-4 lg:p-6">
                     <div class="grid md:grid-cols-2 gap-5 items-center">
                         <!-- Image -->
@@ -165,56 +165,9 @@
                         </div>
                     </div>
                 </div>
-            @else
-                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-4 lg:p-6">
-                    <div class="grid md:grid-cols-2 gap-5 items-center">
-                        <div class="relative">
-                            
-                            <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=700&h=700&fit=crop"
-                                alt="Lilin aromaterapi aroma apel" class="w-full h-64 lg:h-72 rounded-lg object-cover">
-                        </div>
-                        <div>
-                            <div class="inline-flex items-center gap-2 rounded-full bg-[#E8F5E9] px-3 py-1.5 mb-3">
-                                <span class="h-2 w-2 rounded-full bg-[#2E7D32]"></span>
-                                <span class="text-xs font-semibold text-[#2E7D32]">100% Kedelai Alami & Ekstrak Apel
-                                    Malang</span>
-                            </div>
-                            <h3 class="font-display text-2xl font-bold text-[#2C1810] mb-2">NusaCandle - Lilin Aroma Terapi
-                                Aroma Apel</h3>
-                            <div class="flex flex-wrap items-center gap-2 mb-3 text-sm text-[#718078]">
-                                <span class="text-yellow-500">★★★★★</span>
-                                <span class="font-semibold text-[#2C1810]">4.9</span>
-                                <span>(480+ ulasan)</span>
-                                <span class="text-[#718078]">•</span>
-                                <span class="text-[#2E7D32]">Tersedia</span>
-                            </div>
-                            <div class="rounded-lg bg-[#FAF9F6] p-3 mb-4">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-[#718078] mb-1">Profil
-                                    Keharuman Botanical</p>
-                                <p class="text-sm text-[#2C1810]">Aroma apel segar Malang yang menenangkan untuk menemani
-                                    waktu santai Anda.</p>
-                            </div>
-                            <div class="flex flex-wrap items-baseline gap-2 mb-4">
-                                <p class="font-display text-3xl font-bold text-[#8B1E1E]">Rp 89.000</p>
-                                <p class="text-sm text-[#718078] line-through">Rp 109.000</p>
-                                <span class="rounded bg-[#E8F5E9] px-2 py-1 text-xs font-semibold text-[#2E7D32]">Promo
-                                    Panen Raya</span>
-                            </div>
-                            <a href="{{ route('produk.index') }}"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#8B1E1E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6B1515]">
-                                Lihat Produk
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-        </div>
-    </section>
+            </div>
+        </section>
+    @endif
 
     {{-- Keunggulan --}}
     <section id="keunggulan" class="py-10 bg-[#FDF9EE] animate-fade-in-up" style="animation-delay: 0.75s;">

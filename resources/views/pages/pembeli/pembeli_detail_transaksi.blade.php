@@ -4,7 +4,6 @@
 
 @section('content')
     @php
-        $isDemoPreview = $isDemoPreview ?? false;
         $pesanan = $transaksi->pesanan;
         $totalItem = $pesanan->detailPesanan->sum('jumlah');
         $totalHargaProduk = $pesanan->detailPesanan->sum(fn($detail) => $detail->harga_satuan * $detail->jumlah);
@@ -593,122 +592,120 @@
                     </section>
 
                     {{-- Konfirmasi Pembayaran (upload bukti) --}}
-                    @if (!($isDemoPreview ?? false))
-                        <section class="rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5">
-                            <h2 class="font-serif text-lg font-bold text-[#2C1810] sm:text-xl">Konfirmasi Pembayaran</h2>
-                            <p class="mt-1 text-[9px] leading-relaxed text-[#796d5d]">
-                                Kirim bukti transfer bank bila sistem belum memperbarui status pesanan Anda secara otomatis.
-                            </p>
+                    <section class="rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5">
+                        <h2 class="font-serif text-lg font-bold text-[#2C1810] sm:text-xl">Konfirmasi Pembayaran</h2>
+                        <p class="mt-1 text-[9px] leading-relaxed text-[#796d5d]">
+                            Kirim bukti transfer bank bila sistem belum memperbarui status pesanan Anda secara otomatis.
+                        </p>
 
-                            @if (
-                                $transaksi->metode_pembayaran !== 'cod' &&
-                                    $transaksi->status_pembayaran === 'menunggu' &&
-                                    !$transaksi->bukti_pembayaran)
-                                <form action="{{ route('pembeli.transaksi.store') }}" method="POST"
-                                    enctype="multipart/form-data" class="mt-4">
-                                    @csrf
-                                    <input type="hidden" name="id_transaksi" value="{{ $transaksi->id_transaksi }}">
+                        @if (
+                            $transaksi->metode_pembayaran !== 'cod' &&
+                                $transaksi->status_pembayaran === 'menunggu' &&
+                                !$transaksi->bukti_pembayaran)
+                            <form action="{{ route('pembeli.transaksi.store') }}" method="POST"
+                                enctype="multipart/form-data" class="mt-4">
+                                @csrf
+                                <input type="hidden" name="id_transaksi" value="{{ $transaksi->id_transaksi }}">
 
-                                    {{-- Nama Pemilik Rekening --}}
-                                    <div>
-                                        <label for="nama_pemilik"
-                                            class="mb-1 block text-[8px] font-semibold uppercase tracking-wide text-[#796d5d]">
-                                            Nama Pemilik Rekening Pengirim
-                                        </label>
-                                        <input type="text" id="nama_pemilik" name="nama_pemilik" required
-                                            placeholder="Contoh: Rian Anggoro"
-                                            class="w-full rounded-md border border-[#e5dccb] bg-white px-3 py-2.5 text-[10px] text-[#2C1810] outline-none focus:border-[#8B1E1E] focus:ring-1 focus:ring-[#8B1E1E]/20">
-                                    </div>
-
-                                    {{-- Upload Bukti --}}
-                                    <label for="bukti_pembayaran" class="mt-3 block">
-                                        <span
-                                            class="mb-1 block text-[8px] font-semibold uppercase tracking-wide text-[#796d5d]">
-                                            Bukti Pembayaran (Foto/PDF Bukti Transfer)
-                                        </span>
-                                        <span
-                                            class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#c9bda9] bg-[#faf7ed] px-4 py-7 text-center transition hover:border-[#8B1E1E] hover:bg-[#f5f0e5]">
-                                            <svg class="mb-2 h-7 w-7 text-[#a99c8b]" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                                            </svg>
-                                            <span class="text-[9px] font-semibold text-[#2C1810]">Klik untuk pilih file
-                                                atau seret gambar bukti transfer ke sini</span>
-                                            <span class="mt-1 text-[8px] text-[#796d5d]">Format didukung: JPG, PNG, atau
-                                                PDF (Maksimal 5MB)</span>
-                                            <span id="file-name"
-                                                class="mt-1.5 hidden text-[9px] font-semibold text-[#8B1E1E]"></span>
-                                        </span>
-                                        <input type="file" name="bukti_pembayaran" id="bukti_pembayaran"
-                                            accept=".jpg,.jpeg,.png,.pdf" required class="hidden"
-                                            onchange="showFileName(this)">
+                                {{-- Nama Pemilik Rekening --}}
+                                <div>
+                                    <label for="nama_pemilik"
+                                        class="mb-1 block text-[8px] font-semibold uppercase tracking-wide text-[#796d5d]">
+                                        Nama Pemilik Rekening Pengirim
                                     </label>
+                                    <input type="text" id="nama_pemilik" name="nama_pemilik" required
+                                        placeholder="Contoh: Rian Anggoro"
+                                        class="w-full rounded-md border border-[#e5dccb] bg-white px-3 py-2.5 text-[10px] text-[#2C1810] outline-none focus:border-[#8B1E1E] focus:ring-1 focus:ring-[#8B1E1E]/20">
+                                </div>
 
-                                    {{-- Footer: Privasi + Tombol --}}
-                                    <div
-                                        class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#f1ece2] pt-3">
-                                        <p class="flex items-center gap-1 text-[8px] text-[#796d5d]">
-                                            <svg class="h-3.5 w-3.5 text-[#2E7D32]" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                            </svg>
-                                            Privasi finansial terlindungi sistem SSL NusaCandle.
-                                        </p>
-                                        <button type="submit"
-                                            class="inline-flex items-center gap-1.5 rounded-md bg-[#8B1E1E] px-4 py-2.5 text-[10px] font-semibold text-white transition hover:bg-[#6B1515]">
-                                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M4 16l4.5-4.5a2 2 0 012.8 0L16 16m-2-2l1.5-1.5a2 2 0 012.8 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                            </svg>
-                                            Konfirmasi Pembayaran
-                                        </button>
-                                    </div>
-                                </form>
-                            @elseif ($transaksi->bukti_pembayaran && $transaksi->status_pembayaran === 'menunggu')
-                                <div class="mt-3 rounded-md border border-[#cfe3c7] bg-[#edf6e9] p-3">
-                                    <div class="flex items-start gap-2">
-                                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D32]" fill="none"
-                                            stroke="currentColor" viewBox="0 0 24 24">
+                                {{-- Upload Bukti --}}
+                                <label for="bukti_pembayaran" class="mt-3 block">
+                                    <span
+                                        class="mb-1 block text-[8px] font-semibold uppercase tracking-wide text-[#796d5d]">
+                                        Bukti Pembayaran (Foto/PDF Bukti Transfer)
+                                    </span>
+                                    <span
+                                        class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#c9bda9] bg-[#faf7ed] px-4 py-7 text-center transition hover:border-[#8B1E1E] hover:bg-[#f5f0e5]">
+                                        <svg class="mb-2 h-7 w-7 text-[#a99c8b]" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                        </svg>
+                                        <span class="text-[9px] font-semibold text-[#2C1810]">Klik untuk pilih file
+                                            atau seret gambar bukti transfer ke sini</span>
+                                        <span class="mt-1 text-[8px] text-[#796d5d]">Format didukung: JPG, PNG, atau
+                                            PDF (Maksimal 5MB)</span>
+                                        <span id="file-name"
+                                            class="mt-1.5 hidden text-[9px] font-semibold text-[#8B1E1E]"></span>
+                                    </span>
+                                    <input type="file" name="bukti_pembayaran" id="bukti_pembayaran"
+                                        accept=".jpg,.jpeg,.png,.pdf" required class="hidden"
+                                        onchange="showFileName(this)">
+                                </label>
+
+                                {{-- Footer: Privasi + Tombol --}}
+                                <div
+                                    class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#f1ece2] pt-3">
+                                    <p class="flex items-center gap-1 text-[8px] text-[#796d5d]">
+                                        <svg class="h-3.5 w-3.5 text-[#2E7D32]" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
-                                        <div>
-                                            <p class="text-[9px] font-semibold text-[#276236]">Bukti pembayaran terkirim
-                                            </p>
-                                            <p class="mt-0.5 text-[8px] leading-relaxed text-[#47784a]">
-                                                Terima kasih! Bukti transfer kamu sudah kami terima dan sedang menunggu
-                                                verifikasi admin.
-                                            </p>
-                                        </div>
+                                        Privasi finansial terlindungi sistem SSL NusaCandle.
+                                    </p>
+                                    <button type="submit"
+                                        class="inline-flex items-center gap-1.5 rounded-md bg-[#8B1E1E] px-4 py-2.5 text-[10px] font-semibold text-white transition hover:bg-[#6B1515]">
+                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16l4.5-4.5a2 2 0 012.8 0L16 16m-2-2l1.5-1.5a2 2 0 012.8 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        Konfirmasi Pembayaran
+                                    </button>
+                                </div>
+                            </form>
+                        @elseif ($transaksi->bukti_pembayaran && $transaksi->status_pembayaran === 'menunggu')
+                            <div class="mt-3 rounded-md border border-[#cfe3c7] bg-[#edf6e9] p-3">
+                                <div class="flex items-start gap-2">
+                                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D32]" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <div>
+                                        <p class="text-[9px] font-semibold text-[#276236]">Bukti pembayaran terkirim
+                                        </p>
+                                        <p class="mt-0.5 text-[8px] leading-relaxed text-[#47784a]">
+                                            Terima kasih! Bukti transfer kamu sudah kami terima dan sedang menunggu
+                                            verifikasi admin.
+                                        </p>
                                     </div>
                                 </div>
-                            @elseif ($transaksi->status_pembayaran === 'berhasil')
-                                <div class="mt-3 rounded-md border border-[#cfe3c7] bg-[#edf6e9] p-3">
-                                    <p class="text-[9px] font-semibold text-[#276236]">Pembayaran sudah diverifikasi</p>
-                                    <p class="mt-0.5 text-[8px] leading-relaxed text-[#47784a]">
-                                        Tidak perlu mengirim bukti lagi. Pesanan Anda sedang diproses.
-                                    </p>
-                                </div>
-                            @elseif ($transaksi->status_pembayaran === 'gagal')
-                                <div class="mt-3 rounded-md border border-[#edc4c4] bg-[#fff1f1] p-3">
-                                    <p class="text-[9px] font-semibold text-[#9b2727]">Pembayaran dibatalkan</p>
-                                    <p class="mt-0.5 text-[8px] leading-relaxed text-[#9b2727]">
-                                        Transaksi ini tidak berhasil. Silakan buat pesanan baru bila ingin melanjutkan.
-                                    </p>
-                                </div>
-                            @elseif ($transaksi->metode_pembayaran === 'cod')
-                                <div class="mt-3 rounded-md border border-[#cfe3c7] bg-[#edf6e9] p-3">
-                                    <p class="text-[9px] font-semibold text-[#276236]">Pembayaran di Tempat (COD)</p>
-                                    <p class="mt-0.5 text-[8px] leading-relaxed text-[#47784a]">
-                                        Tidak perlu upload bukti. Siapkan pembayaran saat pesanan diterima.
-                                    </p>
-                                </div>
-                            @endif
-                        </section>
-                    @endif
+                            </div>
+                        @elseif ($transaksi->status_pembayaran === 'berhasil')
+                            <div class="mt-3 rounded-md border border-[#cfe3c7] bg-[#edf6e9] p-3">
+                                <p class="text-[9px] font-semibold text-[#276236]">Pembayaran sudah diverifikasi</p>
+                                <p class="mt-0.5 text-[8px] leading-relaxed text-[#47784a]">
+                                    Tidak perlu mengirim bukti lagi. Pesanan Anda sedang diproses.
+                                </p>
+                            </div>
+                        @elseif ($transaksi->status_pembayaran === 'gagal')
+                            <div class="mt-3 rounded-md border border-[#edc4c4] bg-[#fff1f1] p-3">
+                                <p class="text-[9px] font-semibold text-[#9b2727]">Pembayaran dibatalkan</p>
+                                <p class="mt-0.5 text-[8px] leading-relaxed text-[#9b2727]">
+                                    Transaksi ini tidak berhasil. Silakan buat pesanan baru bila ingin melanjutkan.
+                                </p>
+                            </div>
+                        @elseif ($transaksi->metode_pembayaran === 'cod')
+                            <div class="mt-3 rounded-md border border-[#cfe3c7] bg-[#edf6e9] p-3">
+                                <p class="text-[9px] font-semibold text-[#276236]">Pembayaran di Tempat (COD)</p>
+                                <p class="mt-0.5 text-[8px] leading-relaxed text-[#47784a]">
+                                    Tidak perlu upload bukti. Siapkan pembayaran saat pesanan diterima.
+                                </p>
+                            </div>
+                        @endif
+                    </section>
                 </div>
             </div>
         </div>

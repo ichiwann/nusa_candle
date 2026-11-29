@@ -11,30 +11,40 @@ use Illuminate\Http\RedirectResponse;
 
 class PembeliTransaksiController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        $transaksiList = Transaksi::with(['pesanan.detailPesanan.produk'])
-            ->whereHas('pesanan', function ($query) use ($user) {
-                $query->where('id_user', $user->id_user);
-            })
+        // Base query: transaksi milik user ini
+        $baseQuery = Transaksi::with(['pesanan.detailPesanan.produk'])
+            ->whereHas('pesanan', function ($q) use ($user) {
+                $q->where('id_user', $user->id_user);
+            });
+
+        // Search (opsional, kalau ada)
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $baseQuery->where('id_transaksi', 'like', "%{$search}%");
+        }
+
+        // ✅ Transaksi Berjalan (5 per halaman)
+        $transaksiBerjalan = (clone $baseQuery)
+            ->whereNotIn('status_pembayaran', ['berhasil', 'gagal'])
             ->orderBy('created_at', 'desc')
-            ->get();
+            ->paginate(5, ['*'], 'transaksi_berjalan_page')
+            ->withQueryString();
 
-        $transaksiBerjalan = $transaksiList->filter(fn ($t) => $t->status_pembayaran === 'menunggu');
-        $riwayatTransaksi = $transaksiList->filter(fn ($t) => in_array($t->status_pembayaran, ['berhasil', 'gagal']));
-
-        $totalBerhasil = $riwayatTransaksi->where('status_pembayaran', 'berhasil')->count();
-        $totalMenunggu = $transaksiBerjalan->count();
-        $totalDibatalkan = $riwayatTransaksi->where('status_pembayaran', 'gagal')->count();
-
-        $transaksiKonfirmasi = $transaksiBerjalan->firstWhere('metode_pembayaran', '!=', 'cod');
+        // ✅ Riwayat Transaksi (4 per halaman)
+        $riwayatTransaksi = (clone $baseQuery)
+            ->whereIn('status_pembayaran', ['berhasil', 'gagal'])
+            ->orderBy('created_at', 'desc')
+            ->paginate(5, ['*'], 'transaksi_riwayat_page')
+            ->withQueryString();
 
         return view('pages.pembeli.pembeli_transaksi', compact(
-            'transaksiBerjalan', 'riwayatTransaksi',
-            'totalBerhasil', 'totalMenunggu', 'totalDibatalkan', 'transaksiKonfirmasi'
+            'transaksiBerjalan',
+            'riwayatTransaksi'
         ));
     }
 
@@ -54,7 +64,7 @@ class PembeliTransaksiController extends Controller
 
         $transaksi = Transaksi::with('pesanan')
             ->where('id_transaksi', $validated['id_transaksi'])
-            ->whereHas('pesanan', fn ($q) => $q->where('id_user', $user->id_user))
+            ->whereHas('pesanan', fn($q) => $q->where('id_user', $user->id_user))
             ->firstOrFail();
 
         // ✅ COD tidak perlu bukti bayar
@@ -85,7 +95,7 @@ class PembeliTransaksiController extends Controller
 
         $transaksi = Transaksi::with(['pesanan.detailPesanan.produk'])
             ->where('id_transaksi', $id)
-            ->whereHas('pesanan', fn ($q) => $q->where('id_user', $user->id_user))
+            ->whereHas('pesanan', fn($q) => $q->where('id_user', $user->id_user))
             ->firstOrFail();
 
         return view('pages.pembeli.pembeli_detail_transaksi', compact('transaksi'));

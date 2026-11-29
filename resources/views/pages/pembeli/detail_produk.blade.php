@@ -1,9 +1,6 @@
 @extends('layouts.pembeli')
 
-@section('title',
-    ($isPreview ?? false ? 'NusaCandle - Lilin Aroma Terapi Aroma Apel' : $produk->nama_produk) .
-    ' -
-    NusaCandle')
+@section('title', $produk->nama_produk . ' - NusaCandle')
 
 @section('content')
     {{-- Breadcrumb --}}
@@ -14,20 +11,17 @@
                 <span>/</span>
                 <a href="{{ route('produk.index') }}" class="transition hover:text-[#8B1E1E]">Produk</a>
                 <span>/</span>
-                <span
-                    class="font-semibold text-[#8B1E1E]">{{ Str::limit($isPreview ?? false ? 'NusaCandle - Lilin Aroma Terapi Aroma Apel' : $produk->nama_produk, 48) }}</span>
+                <span class="font-semibold text-[#8B1E1E]">{{ Str::limit($produk->nama_produk, 48) }}</span>
             </div>
         </div>
     </div>
 
     <div class="mx-auto max-w-6xl bg-[#faf7ed] px-4 pb-10 pt-2 sm:px-6 lg:px-8 animate-fade-in-up" style="animation-delay: 0.3s">
-        <div
-            class="mb-10 grid grid-cols-1 items-start gap-6 min-[480px]:grid-cols-[1.15fr_0.85fr] min-[480px]:gap-5 lg:gap-8">
+        <div class="mb-10 grid grid-cols-1 items-start gap-6 min-[480px]:grid-cols-[1.15fr_0.85fr] min-[480px]:gap-5 lg:gap-8">
             {{-- Kolom Kiri - Gambar Produk --}}
             <div class="min-w-0">
                 {{-- Gambar Utama --}}
-                <div
-                    class="relative mb-3 aspect-[1.44] overflow-hidden rounded-xl border border-[#e6ddcd] bg-[#e8dfd0] shadow-sm">
+                <div class="relative mb-3 aspect-[1.44] overflow-hidden rounded-xl border border-[#e6ddcd] bg-[#e8dfd0] shadow-sm">
                     @if ($produk->gambar)
                         <img src="{{ asset('storage/' . $produk->gambar) }}" alt="{{ $produk->nama_produk }}"
                             class="absolute inset-0 h-full w-full object-cover">
@@ -40,13 +34,11 @@
                                     <stop offset=".5" stop-color="#eee3cf" />
                                     <stop offset="1" stop-color="#89745c" />
                                 </linearGradient>
-                                <linearGradient id="scene-table" x1="0" y1="0" x2="0"
-                                    y2="1">
+                                <linearGradient id="scene-table" x1="0" y1="0" x2="0" y2="1">
                                     <stop offset="0" stop-color="#b28b5e" />
                                     <stop offset="1" stop-color="#624937" />
                                 </linearGradient>
-                                <linearGradient id="scene-glass" x1="0" y1="0" x2="1"
-                                    y2="0">
+                                <linearGradient id="scene-glass" x1="0" y1="0" x2="1" y2="0">
                                     <stop offset="0" stop-color="#263d2d" stop-opacity=".92" />
                                     <stop offset=".24" stop-color="#66734a" stop-opacity=".9" />
                                     <stop offset=".76" stop-color="#303d2d" stop-opacity=".97" />
@@ -198,7 +190,7 @@
 
                 {{-- Judul --}}
                 <h1 class="mb-2 font-display text-[21px] font-bold leading-[1.15] text-[#2C1810] sm:text-2xl">
-                    {{ $isPreview ?? false ? 'NusaCandle - Lilin Aroma Terapi Aroma Apel' : $produk->nama_produk }}
+                    {{ $produk->nama_produk }}
                 </h1>
 
                 {{-- Rating --}}
@@ -308,82 +300,51 @@
                     </li>
                 </ul>
 
-                {{-- Jumlah Produk --}}
-                @if ($isPreview ?? false)
-                    <div class="mb-3" role="group" aria-label="Jumlah dan pembelian produk pratinjau">
-                        <div class="mb-2 flex flex-wrap items-center gap-2">
-                            <span class="text-[10px] font-semibold text-[#2C1810]">Jumlah Produk</span>
-                            <div class="flex items-center overflow-hidden rounded-md border border-[#ddd4c6] bg-white">
-                                <button type="button" disabled aria-label="Kurangi jumlah"
-                                    class="px-3 py-1.5 text-sm text-[#9b9184]">−</button>
-                                <span
-                                    class="border-x border-[#eee8dc] px-3 py-1.5 text-center text-[10px] font-semibold">1</span>
-                                <button type="button" disabled aria-label="Tambah jumlah"
-                                    class="px-3 py-1.5 text-sm text-[#9b9184]">+</button>
-                            </div>
-                            <span class="text-[9px] text-[#718078]">Maks. {{ $produk->stok }} pcs</span>
+                {{-- Form Keranjang (hanya versi real) --}}
+                <form action="{{ route('keranjang.store') }}" method="POST" id="form-keranjang" class="mb-3">
+                    @csrf
+                    <input type="hidden" name="id_produk" value="{{ $produk->id_produk }}">
+                    <div class="mb-2 flex flex-wrap items-center gap-2">
+                        <label for="input-jumlah" class="text-[10px] font-semibold text-[#2C1810]">Jumlah
+                            Produk</label>
+                        <div class="flex items-center overflow-hidden rounded-md border border-[#ddd4c6] bg-white">
+                            <button type="button" onclick="ubahJumlah(-1)" aria-label="Kurangi jumlah"
+                                class="px-3 py-1.5 text-sm text-[#718078] transition hover:bg-gray-100">−</button>
+                            <input type="number" name="jumlah" id="input-jumlah" value="1" min="1"
+                                max="{{ $produk->stok }}"
+                                class="w-12 border-x border-[#eee8dc] bg-white py-1.5 text-center text-xs font-bold text-[#2C1810] focus:outline-none"
+                                readonly>
+                            <button type="button" onclick="ubahJumlah(1)" aria-label="Tambah jumlah"
+                                class="px-3 py-1.5 text-sm text-[#718078] transition hover:bg-gray-100">+</button>
                         </div>
-                        <div>
-                            <button type="button" disabled title="Produk pratinjau belum dapat dibeli"
-                                class="flex w-full items-center justify-center gap-2 rounded-md bg-[#f3efe6] px-2 py-2 text-[9px] font-semibold text-[#8B1E1E] sm:text-[10px]">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                    aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                                </svg>
-                                Tambah ke Keranjang
-                            </button>
-                        </div>
+                        <span class="text-[9px] text-[#718078]">Maks. {{ $produk->stok }} pcs</span>
                     </div>
-                @else
-                    <form action="{{ route('keranjang.store') }}" method="POST" id="form-keranjang" class="mb-3">
-                        @csrf
-                        <input type="hidden" name="id_produk" value="{{ $produk->id_produk }}">
-                        <div class="mb-2 flex flex-wrap items-center gap-2">
-                            <label for="input-jumlah" class="text-[10px] font-semibold text-[#2C1810]">Jumlah
-                                Produk</label>
-                            <div class="flex items-center overflow-hidden rounded-md border border-[#ddd4c6] bg-white">
-                                <button type="button" onclick="ubahJumlah(-1)" aria-label="Kurangi jumlah"
-                                    class="px-3 py-1.5 text-sm text-[#718078] transition hover:bg-gray-100">−</button>
-                                <input type="number" name="jumlah" id="input-jumlah" value="1" min="1"
-                                    max="{{ $produk->stok }}"
-                                    class="w-12 border-x border-[#eee8dc] bg-white py-1.5 text-center text-xs font-bold text-[#2C1810] focus:outline-none"
-                                    readonly>
-                                <button type="button" onclick="ubahJumlah(1)" aria-label="Tambah jumlah"
-                                    class="px-3 py-1.5 text-sm text-[#718078] transition hover:bg-gray-100">+</button>
-                            </div>
-                            <span class="text-[9px] text-[#718078]">Maks. {{ $produk->stok }} pcs</span>
-                        </div>
-                        <div>
-                            <button type="submit"
-                                class="flex w-full items-center justify-center gap-2 rounded-md bg-[#f3efe6] px-2 py-2 text-[9px] font-semibold text-[#8B1E1E] transition hover:bg-[#e9e1d3] sm:text-[10px]">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                    aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                                </svg>
-                                Tambah ke Keranjang
-                            </button>
-                        </div>
-                    </form>
-                @endif
+                    <div>
+                        <button type="submit"
+                            class="flex w-full items-center justify-center gap-2 rounded-md bg-[#f3efe6] px-2 py-2 text-[9px] font-semibold text-[#8B1E1E] transition hover:bg-[#e9e1d3] sm:text-[10px]">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Tambah ke Keranjang
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-    </div>
 
-    @unless ($isPreview ?? false)
-        <script>
-            function ubahJumlah(delta) {
-                const input = document.getElementById('input-jumlah');
-                const max = {{ $produk->stok }};
-                let nilai = parseInt(input.value) + delta;
+    <script>
+        function ubahJumlah(delta) {
+            const input = document.getElementById('input-jumlah');
+            const max = {{ $produk->stok }};
+            let nilai = parseInt(input.value) + delta;
 
-                if (nilai < 1) nilai = 1;
-                if (nilai > max) nilai = max;
+            if (nilai < 1) nilai = 1;
+            if (nilai > max) nilai = max;
 
-                input.value = nilai;
-            }
-        </script>
-    @endunless
+            input.value = nilai;
+        }
+    </script>
 @endsection
