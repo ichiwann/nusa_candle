@@ -144,7 +144,7 @@
     @else
         <div class="min-h-screen bg-[#f7f4eb] text-[#2c1810]">
             {{-- Header --}}
-            <div class="border-0 bg-transparent">
+            <div class="border-0 bg-transparent animate-fade-in-up" style="animation-delay: 0.1s">
                 <div class="mx-auto w-[87.2vw] max-w-[90rem] px-0 pb-[0.45rem] pt-[1.2rem] max-[480px]:mx-[0.7rem] max-[480px]:w-[calc(100%_-_1.4rem)]">
                     <div class="flex flex-nowrap items-start justify-between gap-4 max-[480px]:flex-wrap max-[480px]:gap-[0.35rem]">
                         <div>
@@ -188,7 +188,7 @@
 
             <div class="mx-auto w-[87.2vw] max-w-[90rem] px-0 pb-4 pt-[0.35rem] max-[480px]:mx-[0.7rem] max-[480px]:w-[calc(100%_-_1.4rem)]">
 
-                <div class="grid grid-cols-1 gap-6 mb-2">
+                <div class="grid grid-cols-1 gap-6 mb-2 animate-fade-in-up" style="animation-delay: 0.3s">
                     {{-- TRANSAKSI BERJALAN --}}
                     @if ($displayTransaksiBerjalan->count() > 0)
                         <section>
@@ -366,7 +366,7 @@
                 </div>
 
                 {{-- RIWAYAT TRANSAKSI --}}
-                <section class="overflow-hidden rounded-[0.45rem] border border-[#e8dfcf] bg-white shadow-sm">
+                <section class="overflow-hidden rounded-[0.45rem] border border-[#e8dfcf] bg-white shadow-sm animate-fade-in-up" style="animation-delay: 0.5s">
                     <div
                         class="flex items-center justify-between gap-2 border-b border-gray-200 px-4 py-2 max-[480px]:items-start max-[480px]:flex-col">
                         <div>

@@ -7,7 +7,7 @@
 
 @section('content')
     {{-- Breadcrumb --}}
-    <div class="bg-[#faf7ed]">
+    <div class="bg-[#faf7ed] animate-fade-in-up" style="animation-delay: 0.1s">
         <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center gap-2 text-[10px] text-[#796d5d] sm:text-xs">
                 <a href="{{ route('home') }}" class="transition hover:text-[#8B1E1E]">Beranda</a>
@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <div class="mx-auto max-w-6xl bg-[#faf7ed] px-4 pb-10 pt-2 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-6xl bg-[#faf7ed] px-4 pb-10 pt-2 sm:px-6 lg:px-8 animate-fade-in-up" style="animation-delay: 0.3s">
         <div
             class="mb-10 grid grid-cols-1 items-start gap-6 min-[480px]:grid-cols-[1.15fr_0.85fr] min-[480px]:gap-5 lg:gap-8">
             {{-- Kolom Kiri - Gambar Produk --}}

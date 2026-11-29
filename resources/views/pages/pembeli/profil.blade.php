@@ -5,20 +5,20 @@
 @section('content')
 <div class="profile-page min-h-screen bg-[#faf7ed]">
     <div class="mx-auto max-w-5xl px-4 pb-8 pt-3 sm:px-6 lg:px-8">
-        <nav aria-label="Jejak halaman" class="mb-3 flex items-center gap-2 text-[9px] text-[#796d5d]">
+        <nav aria-label="Jejak halaman" class="mb-3 flex items-center gap-2 text-[9px] text-[#796d5d] animate-fade-in-up" style="animation-delay: 0.1s">
             <a href="{{ route('home') }}" class="transition hover:text-[#8B1E1E]">Beranda</a>
             <span aria-hidden="true">/</span>
             <span class="font-semibold text-[#8B1E1E]">Profil Saya</span>
         </nav>
 
         {{-- Header --}}
-        <div class="mb-5">
+        <div class="mb-5 animate-fade-in-up" style="animation-delay: 0.2s">
             <h1 class="font-display text-xl font-bold text-[#2C1810] sm:text-2xl">Profil Akun Pelanggan</h1>
             <p class="mt-1 text-[9px] text-[#796d5d] sm:text-[10px]">Kelola data pribadi &amp; preferensi keamanan akun NusaCandle Anda</p>
         </div>
 
         {{-- BAGIAN 01 - Data Diri Pelanggan --}}
-        <div class="mb-4 rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-4 rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5 animate-fade-in-up" style="animation-delay: 0.3s">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <div class="mb-1.5 flex flex-wrap items-center gap-1.5">
@@ -83,7 +83,7 @@
         </div>
 
         {{-- BAGIAN 02 - Update Data Diri --}}
-        <div id="profile-edit-section" class="mb-4 rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5">
+        <div id="profile-edit-section" class="mb-4 rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5 animate-fade-in-up" style="animation-delay: 0.4s">
             <div class="mb-4 flex items-center justify-between gap-3">
                 <div>
                     <div class="mb-1.5 flex items-center gap-2">
@@ -169,7 +169,7 @@
         </div>
 
         {{-- BAGIAN 03 - Update Password --}}
-        <div class="rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5">
+        <div class="rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5 animate-fade-in-up" style="animation-delay: 0.6s">
             <div class="mb-4 flex items-center justify-between gap-3">
                 <div>
                     <div class="mb-1.5 flex items-center gap-2">
@@ -241,21 +241,6 @@
                                         d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                 </svg>
                             </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="rounded-md border border-[#cfe3c7] bg-[#edf6e9] px-3 py-2">
-                    <div class="flex items-start gap-2">
-                        <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E7D32]" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <div>
-                            <p class="text-[8px] font-semibold text-[#276236]">Panduan Keamanan Kata Sandi</p>
-                            <p class="text-[7px] text-[#47784a]">Gunakan kombinasi minimal 8 karakter yang terdiri dari huruf
-                                besar, huruf kecil, dan angka.</p>
                         </div>
                     </div>
                 </div>

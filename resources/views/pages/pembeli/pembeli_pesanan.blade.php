@@ -44,7 +44,7 @@
             ])
             : $riwayatPesanan;
     @endphp
-    <div class="bg-[#faf7ed]">
+    <div class="bg-[#faf7ed] animate-fade-in-up" style="animation-delay: 0.1s">
         <header class="bg-[#faf7ed]">
             <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -80,7 +80,7 @@
         <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-5 lg:px-8">
 
             {{-- SECTION: PESANAN AKTIF --}}
-            <section class="mb-6 sm:mb-8">
+            <section class="mb-6 sm:mb-8 animate-fade-in-up" style="animation-delay: 0.3s">
                 <div class="mb-2 flex items-center justify-between gap-3 sm:mb-3">
                     <h2 class="flex items-center gap-2 font-display text-sm font-bold text-[#2C1810] sm:text-base">
                         <span class="h-2 w-2 rounded-full bg-[#8B1E1E]"></span>
@@ -213,7 +213,7 @@
             </section>
 
             {{-- SECTION: RIWAYAT PESANAN --}}
-            <section>
+            <section class="animate-fade-in-up" style="animation-delay: 0.5s">
                 <div class="mb-2 flex items-center justify-between gap-3 sm:mb-3">
                     <h2 class="flex items-center gap-1.5 font-display text-sm font-bold text-[#2C1810] sm:text-base">
                         <svg class="h-4 w-4 text-[#2E7D32]" fill="none" stroke="currentColor" viewBox="0 0 24 24"

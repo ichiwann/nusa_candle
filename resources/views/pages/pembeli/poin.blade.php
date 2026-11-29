@@ -17,7 +17,7 @@
     <div class="w-full bg-[#faf7ed]">
         <div class="poin-page mx-auto w-full max-w-7xl px-4 py-3 text-[#2c1810] sm:px-6 lg:px-8">
             {{-- Header --}}
-            <div class="points-intro mb-3">
+            <div class="points-intro mb-3 animate-fade-in-up" style="animation-delay: 0.1s">
                 <h1 class="font-display text-xl font-bold text-[#2C1810] sm:text-2xl">Poin Saya</h1>
                 <p class="mt-1 text-xs text-[#718078]">
                     Kumpulkan poin dari setiap pembelian dan nikmati lilin aromaterapi aroma apel gratis<br>
@@ -26,7 +26,7 @@
             </div>
 
             {{-- GRID UTAMA: Informasi Poin dan Panduan di kiri, Redeem dan Hadiah di kanan --}}
-            <div class="points-layout mb-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+            <div class="points-layout mb-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-2 animate-fade-in-up" style="animation-delay: 0.3s">
 
                 {{-- PANEL KIRI (col-span-2) --}}
                 <div class="flex min-w-0 flex-col gap-4">
@@ -411,7 +411,7 @@
                 </div>
             </div>
             {{-- ✅ RIWAYAT POIN (Full Width) --}}
-            <div class="points-history bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+            <div class="points-history bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6 animate-fade-in-up" style="animation-delay: 0.5s">
                 <div class="points-history-heading flex items-center justify-between mb-6">
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-[#718078] mb-1">Aktivitas & Log

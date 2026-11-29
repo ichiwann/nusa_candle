@@ -40,7 +40,7 @@
     @endphp
     <div class="bg-[#faf7ed]">
         <div class="mx-auto max-w-7xl px-4 pb-8 pt-3 sm:px-6 lg:px-8">
-            <nav aria-label="Jejak halaman" class="mb-3 flex items-center gap-2 text-[8px] text-[#796d5d] sm:text-[9px]">
+            <nav aria-label="Jejak halaman" class="mb-3 flex items-center gap-2 text-[8px] text-[#796d5d] sm:text-[9px] animate-fade-in-up" style="animation-delay: 0.1s">
                 <a href="{{ route('pembeli.pesanan.index') }}"
                     class="inline-flex items-center gap-1 transition hover:text-[#8B1E1E]">
                     <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -53,7 +53,7 @@
                 <span class="font-semibold text-[#8B1E1E]">Detail Pesanan</span>
             </nav>
 
-            <header class="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <header class="mb-4 flex flex-wrap items-end justify-between gap-3 animate-fade-in-up" style="animation-delay: 0.2s">
                 <div>
                     <p class="mb-1 text-[7px] font-semibold uppercase tracking-[0.16em] text-[#2E7D32] sm:text-[8px]">
                         NusaCandle · Lilin Aroma Terapi Apel
@@ -86,7 +86,7 @@
                 </div>
             @endif
 
-            <section class="mb-4 rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5"
+            <section class="mb-4 rounded-xl border border-[#e8dfcf] bg-white p-4 shadow-sm sm:p-5 animate-fade-in-up" style="animation-delay: 0.4s"
                 aria-labelledby="order-progress-title">
                 <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
                     <div>
@@ -172,7 +172,7 @@
                 </div>
             </section>
 
-            <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(250px,0.8fr)]">
+            <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(250px,0.8fr)] animate-fade-in-up" style="animation-delay: 0.6s">
                 <div class="min-w-0 space-y-4">
                     <section class="rounded-lg border border-[#e8dfcf] bg-white p-3 shadow-sm sm:p-4">
                         <div class="mb-3 flex items-center justify-between gap-2 border-b border-[#f1ece2] pb-2">

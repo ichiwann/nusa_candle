@@ -3,11 +3,12 @@
 @section('title', 'Koleksi Produk Eksklusif - NusaCandle')
 
 @section('content')
-    <div class="catalog-page min-h-screen bg-[#FAF8F2] text-[#2C1810]">
-<section class="bg-[#FAF8F2] px-4 pb-6 pt-5 text-center sm:px-6 lg:pb-6 lg:pt-5">
+    <div class="catalog-page min-h-screen bg-[#FAF8F2] text-[#2C1810] animate-fade-in-up" style="animation-delay: 0.1s">
+        <section class="bg-[#FAF8F2] px-4 pb-6 pt-5 text-center sm:px-6 lg:pb-6 lg:pt-5">
             <div class="mx-auto max-w-4xl">
 
-                <h1 class="font-display text-[1.8rem] font-bold leading-tight text-[#2C1810] sm:text-[1.8rem] lg:text-[1.8rem]">
+                <h1
+                    class="font-display text-[1.8rem] font-bold leading-tight text-[#2C1810] sm:text-[1.8rem] lg:text-[1.8rem]">
                     Koleksi Produk Eksklusif <span class="italic text-[#8B1E1E]">NusaCandle</span>
                 </h1>
                 <p class="mx-auto mt-2 max-w-3xl text-[11px] leading-[1.55] text-[#718078]">
@@ -19,7 +20,7 @@
             </div>
         </section>
 
-        <section class="bg-[#FAF8F2] px-6 pb-3 md:px-16">
+        <section class="bg-[#FAF8F2] px-6 pb-3 md:px-16 animate-fade-in-up" style="animation-delay: 0.2s">
             <div class="mx-auto max-w-6xl rounded-[10px] border border-[#eee8dc] bg-white p-3.5 shadow-sm">
                 <div class="flex flex-row items-center gap-4">
                     <form action="{{ route('produk.index') }}" method="GET"
@@ -27,8 +28,8 @@
                         @if (request('status'))
                             <input type="hidden" name="status" value="{{ request('status') }}">
                         @endif
-                        <svg class="ml-1.5 h-3.5 w-3.5 shrink-0 text-[#8b7b68]" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="ml-1.5 h-3.5 w-3.5 shrink-0 text-[#8b7b68]" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
@@ -60,36 +61,44 @@
             </div>
         </section>
 
-        <section class="bg-[#FAF8F2] px-6 pb-8 md:px-16 lg:pb-10">
+        <section class="bg-[#FAF8F2] px-6 pb-8 md:px-16 lg:pb-10 animate-fade-in-up" style="animation-delay: 0.3s">
             <div class="mx-auto max-w-6xl">
                 <div id="catalog-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                     @forelse ($produk as $item)
-                        <article class="catalog-product flex h-full flex-col overflow-hidden rounded-lg border border-[#eee8dc] bg-[#fffefa] shadow-sm transition duration-300 hover:shadow-md"
+                        <article
+                            class="catalog-product flex h-full flex-col overflow-hidden rounded-lg border border-[#eee8dc] bg-[#fffefa] shadow-sm transition duration-300 hover:shadow-md"
                             data-catalog-item>
                             <a href="{{ route('produk.show', $item->id_produk) }}" class="block">
-                                <div class="catalog-product-media relative flex aspect-square items-center justify-center overflow-hidden bg-gradient-to-br from-[#f2eee3] via-[#f8f5ec] to-[#e6dece]">
+                                <div
+                                    class="catalog-product-media relative flex aspect-square items-center justify-center overflow-hidden bg-gradient-to-br from-[#f2eee3] via-[#f8f5ec] to-[#e6dece]">
                                     @if ($item->gambar)
-                                        <img src="{{ asset('storage/' . $item->gambar) }}"
-                                            alt="{{ $item->nama_produk }}" class="h-full w-full object-cover">
+                                        <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_produk }}"
+                                            class="h-full w-full object-cover">
                                     @else
-                                        <div class="relative h-[70%] w-[48%] rounded-b-2xl border-2 border-[#bcae93] bg-gradient-to-r from-[#cfc6b4] via-[#f7f1e4] to-[#c3b79f] shadow-lg" aria-hidden="true">
-                                            <span class="absolute -left-1.5 -top-2 h-3 w-[calc(100%+12px)] rounded-sm border border-[#92856b] bg-gradient-to-b from-[#d5c9ad] via-[#eee5d3] to-[#c4b799] shadow-sm"></span>
-                                            <span class="absolute inset-x-0 top-[35%] flex h-[30%] items-center justify-center border-y border-[#b49b6f] bg-[#fffaf0] px-1 text-center font-display text-[7px] font-bold leading-tight tracking-wide text-[#8B1E1E] sm:text-[9px]">
+                                        <div class="relative h-[70%] w-[48%] rounded-b-2xl border-2 border-[#bcae93] bg-gradient-to-r from-[#cfc6b4] via-[#f7f1e4] to-[#c3b79f] shadow-lg"
+                                            aria-hidden="true">
+                                            <span
+                                                class="absolute -left-1.5 -top-2 h-3 w-[calc(100%+12px)] rounded-sm border border-[#92856b] bg-gradient-to-b from-[#d5c9ad] via-[#eee5d3] to-[#c4b799] shadow-sm"></span>
+                                            <span
+                                                class="absolute inset-x-0 top-[35%] flex h-[30%] items-center justify-center border-y border-[#b49b6f] bg-[#fffaf0] px-1 text-center font-display text-[7px] font-bold leading-tight tracking-wide text-[#8B1E1E] sm:text-[9px]">
                                                 NUSA<br>CANDLE
                                             </span>
                                         </div>
                                     @endif
-                                    <span class="absolute left-1.5 top-1.5 rounded-full bg-[#47784a] px-1.5 py-0.5 text-[5px] font-semibold text-white shadow-sm sm:left-2 sm:top-2 sm:text-[7px]">
+                                    <span
+                                        class="absolute left-1.5 top-1.5 rounded-full bg-[#47784a] px-1.5 py-0.5 text-[5px] font-semibold text-white shadow-sm sm:left-2 sm:top-2 sm:text-[7px]">
                                         {{ Str::contains($item->nama_produk, '|') ? trim(Str::after($item->nama_produk, '|')) : 'Edisi Apel Malang' }}
                                     </span>
-                                    <span class="absolute bottom-1.5 right-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[5px] font-semibold text-[#2C1810] shadow-sm">
+                                    <span
+                                        class="absolute bottom-1.5 right-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[5px] font-semibold text-[#2C1810] shadow-sm">
                                         Netto 220 gr
                                     </span>
                                 </div>
                             </a>
                             <div class="flex flex-1 flex-col p-1.5 sm:p-2">
                                 <a href="{{ route('produk.show', $item->id_produk) }}" class="block">
-                                    <h3 class="catalog-card-title line-clamp-2 min-h-[2.4em] font-display text-[10px] font-bold text-[#2C1810] sm:text-xs">
+                                    <h3
+                                        class="catalog-card-title line-clamp-2 min-h-[2.4em] font-display text-[10px] font-bold text-[#2C1810] sm:text-xs">
                                         {{ $item->nama_produk }}
                                     </h3>
                                 </a>
@@ -98,11 +107,13 @@
                                         <span class="tracking-[-1px] text-[#b83232]" aria-hidden="true">☆☆☆☆☆</span>
                                         <span class="text-[#786e61]">Belum diulas</span>
                                     </div>
-                                    <span class="shrink-0 whitespace-nowrap rounded-full bg-[#dff0d8] px-1.5 py-0.5 text-[5px] font-semibold text-[#47784a]">
+                                    <span
+                                        class="shrink-0 whitespace-nowrap rounded-full bg-[#dff0d8] px-1.5 py-0.5 text-[5px] font-semibold text-[#47784a]">
                                         {{ $item->stok > 0 ? 'Stok Ready' : 'Pre-order' }}
                                     </span>
                                 </div>
-                                <p class="catalog-card-description mt-1 line-clamp-2 text-[9px] text-[#786e61] sm:text-[10px]">
+                                <p
+                                    class="catalog-card-description mt-1 line-clamp-2 text-[9px] text-[#786e61] sm:text-[10px]">
                                     Lilin aromaterapi soy wax dengan aroma apel khas Malang.
                                 </p>
                                 <div class="mt-auto flex items-baseline gap-1.5 border-t border-[#f1ece2] pt-1.5">
@@ -124,7 +135,8 @@
                                         <input type="hidden" name="jumlah" value="1">
                                         <button type="submit" aria-label="Tambah {{ $item->nama_produk }} ke keranjang"
                                             class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#eee8dc] text-[#8B1E1E] transition hover:bg-[#f3efe6] sm:h-6 sm:w-6">
-                                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                                aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
                                                     d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5m1.6 8l-1.2 2.2a1 1 0 00.9 1.5H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                                             </svg>
@@ -133,7 +145,8 @@
                                 @else
                                     <span title="Stok habis"
                                         class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#eee8dc] text-[#b8aa96] sm:h-6 sm:w-6">
-                                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                            aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
                                                 d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5m1.6 8l-1.2 2.2a1 1 0 00.9 1.5H17" />
                                         </svg>
@@ -152,7 +165,8 @@
                                     </svg>
                                 </div>
                                 <h3 class="mt-4 font-display text-xl font-bold text-[#2C1810]">Produk tidak ditemukan</h3>
-                                <p class="mt-2 text-sm text-[#718078]">Coba gunakan kata kunci atau filter yang berbeda.</p>
+                                <p class="mt-2 text-sm text-[#718078]">Coba gunakan kata kunci atau filter yang berbeda.
+                                </p>
                                 <a href="{{ route('produk.index') }}"
                                     class="mt-5 inline-flex rounded-lg bg-[#8B1E1E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#6B1515]">
                                     Lihat semua produk
@@ -162,108 +176,152 @@
                             @foreach (range(0, 4) as $demoSet)
                                 @foreach ($demoProducts as $index => $demoProduct)
                                     @php
-                                        $demoIndex = ($demoSet * count($demoProducts)) + $index;
+                                        $demoIndex = $demoSet * count($demoProducts) + $index;
                                     @endphp
-                                <article class="catalog-product flex h-full flex-col overflow-hidden rounded-lg border border-[#eee8dc] bg-[#fffefa] shadow-sm"
-                                    data-catalog-item>
-                                    <div class="catalog-product-media relative flex aspect-square items-center justify-center overflow-hidden bg-gradient-to-br from-[#f2eee3] via-[#f8f5ec] to-[#e6dece]">
-                                        <span class="absolute left-1.5 top-1.5 z-10 rounded-full bg-[#47784a] px-1.5 py-0.5 text-[5px] font-semibold text-white sm:text-[7px]">
-                                            {{ Str::after($demoProduct['name'], '| ') }}
-                                        </span>
-                                        <span class="absolute bottom-1.5 right-1.5 z-10 rounded bg-white/90 px-1.5 py-0.5 text-[5px] font-semibold text-[#2C1810] shadow-sm">
-                                            Netto 220 gr
-                                        </span>
-                                        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 320 320"
-                                            role="img" aria-label="Contoh foto produk {{ $demoProduct['name'] }}">
-                                            <defs>
-                                                <linearGradient id="demo-backdrop-{{ $demoIndex }}" x1="0" y1="0" x2="1" y2="1">
-                                                    <stop offset="0" stop-color="{{ $demoProduct['accent'] }}" stop-opacity=".24" />
-                                                    <stop offset=".55" stop-color="#f8f3e8" />
-                                                    <stop offset="1" stop-color="#d8cbb2" />
-                                                </linearGradient>
-                                                <linearGradient id="demo-glass-{{ $demoIndex }}" x1="0" y1="0" x2="1" y2="0">
-                                                    <stop offset="0" stop-color="#d9d2c2" stop-opacity=".82" />
-                                                    <stop offset=".22" stop-color="#fffdf3" stop-opacity=".95" />
-                                                    <stop offset=".78" stop-color="#f5f0e2" stop-opacity=".92" />
-                                                    <stop offset="1" stop-color="#c5b99f" stop-opacity=".85" />
-                                                </linearGradient>
-                                                <filter id="demo-shadow-{{ $demoIndex }}" x="-.5" y="-.5" width="2" height="2">
-                                                    <feGaussianBlur stdDeviation="9" />
-                                                </filter>
-                                            </defs>
-                                            <rect width="320" height="320" fill="url(#demo-backdrop-{{ $demoIndex }})" />
-                                            <circle cx="55" cy="68" r="52" fill="#ffffff" opacity=".23" />
-                                            <circle cx="275" cy="92" r="38" fill="{{ $demoProduct['accent'] }}" opacity=".12" />
-                                            <path d="M0 224C65 197 118 226 174 211s96-4 146-24v133H0z" fill="#bba88b" opacity=".5" />
-                                            <path d="M0 256c67-18 134-9 196-18s92 4 124-9v91H0z" fill="#8f775d" opacity=".22" />
-                                            <ellipse cx="160" cy="267" rx="78" ry="13" fill="#392d20" opacity=".22" filter="url(#demo-shadow-{{ $demoIndex }})" />
-                                            <g fill="none" stroke="{{ $demoProduct['accent'] }}" stroke-linecap="round" opacity=".7">
-                                                <path d="M42 220c25-25 34-51 26-82m-14 40c-14-2-22-11-25-24m33 7c14-7 21-18 22-33m156 93c-4-31 6-56 30-76m-20 41c-14-5-21-15-22-29m30 7c14-3 23-12 27-25" stroke-width="4" />
-                                            </g>
-                                            <g fill="{{ $demoProduct['accent'] }}" opacity=".56">
-                                                <ellipse cx="51" cy="166" rx="17" ry="8" transform="rotate(32 51 166)" />
-                                                <ellipse cx="79" cy="145" rx="18" ry="8" transform="rotate(-32 79 145)" />
-                                                <ellipse cx="236" cy="172" rx="18" ry="8" transform="rotate(28 236 172)" />
-                                                <ellipse cx="265" cy="151" rx="17" ry="8" transform="rotate(-34 265 151)" />
-                                            </g>
-                                            <g>
-                                                <rect x="113" y="100" width="94" height="150" rx="17" fill="url(#demo-glass-{{ $demoIndex }})" stroke="#a99b80" stroke-width="3" />
-                                                <ellipse cx="160" cy="103" rx="45" ry="9" fill="#fffdf1" stroke="#aa9b80" stroke-width="2" />
-                                                <rect x="111" y="83" width="98" height="20" rx="5" fill="#b8aa8e" stroke="#8d8069" stroke-width="2" />
-                                                <path d="M117 88h86" stroke="#e6ddcb" stroke-width="4" opacity=".8" />
-                                                <rect x="122" y="151" width="76" height="57" rx="3" fill="{{ $demoProduct['label'] }}" stroke="#bca987" stroke-width="1.5" />
-                                                <path d="M131 164h58" stroke="{{ $demoProduct['accent'] }}" stroke-width="2" opacity=".75" />
-                                                <text x="160" y="180" text-anchor="middle" fill="{{ $demoProduct['accent'] }}" font-family="Georgia,serif" font-size="8" font-weight="bold">NUSACANDLE</text>
-                                                <text x="160" y="193" text-anchor="middle" fill="#665b49" font-family="Arial,sans-serif" font-size="6">MALANG BOTANICAL</text>
-                                                <path d="M121 113v30m8-30v24m63-20v40" stroke="#fff" stroke-width="3" opacity=".45" />
-                                            </g>
-                                        </svg>
-                                    </div>
-                                    <div class="flex flex-1 flex-col p-1.5 sm:p-2">
-                                        <div class="mb-1 flex items-center justify-between gap-1">
-                                            <div class="flex items-center gap-0.5 text-[5px] sm:text-[6px]">
-                                                <span class="tracking-[-1px] text-[#b83232]" aria-hidden="true">★★★★★</span>
-                                                <span class="text-[#786e61]">({{ $demoProduct['reviews'] }})</span>
-                                            </div>
-                                            <span class="shrink-0 whitespace-nowrap rounded-full bg-[#dff0d8] px-1.5 py-0.5 text-[5px] font-semibold text-[#47784a]">
-                                                Stok Ready
+                                    <article
+                                        class="catalog-product flex h-full flex-col overflow-hidden rounded-lg border border-[#eee8dc] bg-[#fffefa] shadow-sm"
+                                        data-catalog-item>
+                                        <div
+                                            class="catalog-product-media relative flex aspect-square items-center justify-center overflow-hidden bg-gradient-to-br from-[#f2eee3] via-[#f8f5ec] to-[#e6dece]">
+                                            <span
+                                                class="absolute left-1.5 top-1.5 z-10 rounded-full bg-[#47784a] px-1.5 py-0.5 text-[5px] font-semibold text-white sm:text-[7px]">
+                                                {{ Str::after($demoProduct['name'], '| ') }}
                                             </span>
-                                        </div>
-                                        <h3 class="catalog-card-title line-clamp-2 min-h-[2.4em] font-display text-[10px] font-bold text-[#2C1810] sm:text-xs">
-                                            {{ $demoProduct['name'] }}@if ($demoSet > 0) - Variasi {{ $demoSet + 1 }}@endif
-                                        </h3>
-                                        <p class="catalog-card-description mt-1 line-clamp-2 text-[9px] text-[#786e61] sm:text-[10px]">
-                                            Lilin aromaterapi soy wax dengan aroma apel khas Malang.
-                                        </p>
-                                        <div class="mt-auto flex items-baseline gap-1.5 border-t border-[#f1ece2] pt-1.5">
-                                            <p class="font-display text-[7px] font-bold text-[#8B1E1E] sm:text-[9px]">
-                                                Rp {{ number_format($demoProduct['price'], 0, ',', '.') }}
-                                            </p>
-                                            <p class="text-[5px] text-[#9a8f84] line-through">
-                                                Rp {{ number_format($demoProduct['price'] + 25000, 0, ',', '.') }}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center gap-1 px-1.5 pb-1.5 sm:px-2 sm:pb-2">
-                                        <a href="{{ route('produk.preview', $demoIndex) }}"
-                                            class="flex-1 rounded bg-[#b83232] px-1 py-1 text-center text-[5px] font-semibold text-white transition hover:bg-[#8B1E1E] sm:py-1.5 sm:text-[8px]">
-                                            Lihat Detail <span aria-hidden="true">→</span>
-                                        </a>
-                                        <button type="button" data-demo-cart-add
-                                            data-demo-id="{{ $demoIndex }}"
-                                            data-product-name="{{ $demoProduct['name'] }}@if ($demoSet > 0) - Variasi {{ $demoSet + 1 }}@endif"
-                                            data-product-price="{{ $demoProduct['price'] }}"
-                                            data-cart-url="{{ route('keranjang.index') }}"
-                                            title="Tambah produk ke keranjang"
-                                            aria-label="Tambah {{ $demoProduct['name'] }} ke keranjang"
-                                            class="flex h-5 w-5 items-center justify-center rounded border border-[#eee8dc] text-[#8B1E1E] transition hover:bg-[#f3efe6] sm:h-6 sm:w-6">
-                                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-                                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5m1.6 8l-1.2 2.2a1 1 0 00.9 1.5H17m0 0a2 2 0 100 4 2 2 0 000-4z" />
+                                            <span
+                                                class="absolute bottom-1.5 right-1.5 z-10 rounded bg-white/90 px-1.5 py-0.5 text-[5px] font-semibold text-[#2C1810] shadow-sm">
+                                                Netto 220 gr
+                                            </span>
+                                            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 320 320"
+                                                role="img"
+                                                aria-label="Contoh foto produk {{ $demoProduct['name'] }}">
+                                                <defs>
+                                                    <linearGradient id="demo-backdrop-{{ $demoIndex }}" x1="0"
+                                                        y1="0" x2="1" y2="1">
+                                                        <stop offset="0" stop-color="{{ $demoProduct['accent'] }}"
+                                                            stop-opacity=".24" />
+                                                        <stop offset=".55" stop-color="#f8f3e8" />
+                                                        <stop offset="1" stop-color="#d8cbb2" />
+                                                    </linearGradient>
+                                                    <linearGradient id="demo-glass-{{ $demoIndex }}" x1="0"
+                                                        y1="0" x2="1" y2="0">
+                                                        <stop offset="0" stop-color="#d9d2c2" stop-opacity=".82" />
+                                                        <stop offset=".22" stop-color="#fffdf3" stop-opacity=".95" />
+                                                        <stop offset=".78" stop-color="#f5f0e2" stop-opacity=".92" />
+                                                        <stop offset="1" stop-color="#c5b99f" stop-opacity=".85" />
+                                                    </linearGradient>
+                                                    <filter id="demo-shadow-{{ $demoIndex }}" x="-.5" y="-.5"
+                                                        width="2" height="2">
+                                                        <feGaussianBlur stdDeviation="9" />
+                                                    </filter>
+                                                </defs>
+                                                <rect width="320" height="320"
+                                                    fill="url(#demo-backdrop-{{ $demoIndex }})" />
+                                                <circle cx="55" cy="68" r="52" fill="#ffffff"
+                                                    opacity=".23" />
+                                                <circle cx="275" cy="92" r="38"
+                                                    fill="{{ $demoProduct['accent'] }}" opacity=".12" />
+                                                <path d="M0 224C65 197 118 226 174 211s96-4 146-24v133H0z" fill="#bba88b"
+                                                    opacity=".5" />
+                                                <path d="M0 256c67-18 134-9 196-18s92 4 124-9v91H0z" fill="#8f775d"
+                                                    opacity=".22" />
+                                                <ellipse cx="160" cy="267" rx="78" ry="13"
+                                                    fill="#392d20" opacity=".22"
+                                                    filter="url(#demo-shadow-{{ $demoIndex }})" />
+                                                <g fill="none" stroke="{{ $demoProduct['accent'] }}"
+                                                    stroke-linecap="round" opacity=".7">
+                                                    <path
+                                                        d="M42 220c25-25 34-51 26-82m-14 40c-14-2-22-11-25-24m33 7c14-7 21-18 22-33m156 93c-4-31 6-56 30-76m-20 41c-14-5-21-15-22-29m30 7c14-3 23-12 27-25"
+                                                        stroke-width="4" />
+                                                </g>
+                                                <g fill="{{ $demoProduct['accent'] }}" opacity=".56">
+                                                    <ellipse cx="51" cy="166" rx="17" ry="8"
+                                                        transform="rotate(32 51 166)" />
+                                                    <ellipse cx="79" cy="145" rx="18" ry="8"
+                                                        transform="rotate(-32 79 145)" />
+                                                    <ellipse cx="236" cy="172" rx="18" ry="8"
+                                                        transform="rotate(28 236 172)" />
+                                                    <ellipse cx="265" cy="151" rx="17" ry="8"
+                                                        transform="rotate(-34 265 151)" />
+                                                </g>
+                                                <g>
+                                                    <rect x="113" y="100" width="94" height="150" rx="17"
+                                                        fill="url(#demo-glass-{{ $demoIndex }})" stroke="#a99b80"
+                                                        stroke-width="3" />
+                                                    <ellipse cx="160" cy="103" rx="45" ry="9"
+                                                        fill="#fffdf1" stroke="#aa9b80" stroke-width="2" />
+                                                    <rect x="111" y="83" width="98" height="20" rx="5"
+                                                        fill="#b8aa8e" stroke="#8d8069" stroke-width="2" />
+                                                    <path d="M117 88h86" stroke="#e6ddcb" stroke-width="4"
+                                                        opacity=".8" />
+                                                    <rect x="122" y="151" width="76" height="57" rx="3"
+                                                        fill="{{ $demoProduct['label'] }}" stroke="#bca987"
+                                                        stroke-width="1.5" />
+                                                    <path d="M131 164h58" stroke="{{ $demoProduct['accent'] }}"
+                                                        stroke-width="2" opacity=".75" />
+                                                    <text x="160" y="180" text-anchor="middle"
+                                                        fill="{{ $demoProduct['accent'] }}" font-family="Georgia,serif"
+                                                        font-size="8" font-weight="bold">NUSACANDLE</text>
+                                                    <text x="160" y="193" text-anchor="middle" fill="#665b49"
+                                                        font-family="Arial,sans-serif" font-size="6">MALANG
+                                                        BOTANICAL</text>
+                                                    <path d="M121 113v30m8-30v24m63-20v40" stroke="#fff" stroke-width="3"
+                                                        opacity=".45" />
+                                                </g>
                                             </svg>
-                                        </button>
-                                    </div>
-                                </article>
+                                        </div>
+                                        <div class="flex flex-1 flex-col p-1.5 sm:p-2">
+                                            <div class="mb-1 flex items-center justify-between gap-1">
+                                                <div class="flex items-center gap-0.5 text-[5px] sm:text-[6px]">
+                                                    <span class="tracking-[-1px] text-[#b83232]"
+                                                        aria-hidden="true">★★★★★</span>
+                                                    <span class="text-[#786e61]">({{ $demoProduct['reviews'] }})</span>
+                                                </div>
+                                                <span
+                                                    class="shrink-0 whitespace-nowrap rounded-full bg-[#dff0d8] px-1.5 py-0.5 text-[5px] font-semibold text-[#47784a]">
+                                                    Stok Ready
+                                                </span>
+                                            </div>
+                                            <h3
+                                                class="catalog-card-title line-clamp-2 min-h-[2.4em] font-display text-[10px] font-bold text-[#2C1810] sm:text-xs">
+                                                {{ $demoProduct['name'] }}@if ($demoSet > 0)
+                                                    - Variasi {{ $demoSet + 1 }}
+                                                @endif
+                                            </h3>
+                                            <p
+                                                class="catalog-card-description mt-1 line-clamp-2 text-[9px] text-[#786e61] sm:text-[10px]">
+                                                Lilin aromaterapi soy wax dengan aroma apel khas Malang.
+                                            </p>
+                                            <div
+                                                class="mt-auto flex items-baseline gap-1.5 border-t border-[#f1ece2] pt-1.5">
+                                                <p class="font-display text-[7px] font-bold text-[#8B1E1E] sm:text-[9px]">
+                                                    Rp {{ number_format($demoProduct['price'], 0, ',', '.') }}
+                                                </p>
+                                                <p class="text-[5px] text-[#9a8f84] line-through">
+                                                    Rp {{ number_format($demoProduct['price'] + 25000, 0, ',', '.') }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-1 px-1.5 pb-1.5 sm:px-2 sm:pb-2">
+                                            <a href="{{ route('produk.preview', $demoIndex) }}"
+                                                class="flex-1 rounded bg-[#b83232] px-1 py-1 text-center text-[5px] font-semibold text-white transition hover:bg-[#8B1E1E] sm:py-1.5 sm:text-[8px]">
+                                                Lihat Detail <span aria-hidden="true">→</span>
+                                            </a>
+                                            <button type="button" data-demo-cart-add data-demo-id="{{ $demoIndex }}"
+                                                data-product-name="{{ $demoProduct['name'] }}@if ($demoSet > 0) - Variasi {{ $demoSet + 1 }} @endif"
+                                                data-product-price="{{ $demoProduct['price'] }}"
+                                                data-cart-url="{{ route('keranjang.index') }}"
+                                                title="Tambah produk ke keranjang"
+                                                aria-label="Tambah {{ $demoProduct['name'] }} ke keranjang"
+                                                class="flex h-5 w-5 items-center justify-center rounded border border-[#eee8dc] text-[#8B1E1E] transition hover:bg-[#f3efe6] sm:h-6 sm:w-6">
+                                                <svg class="h-3 w-3" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="1.7"
+                                                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5m1.6 8l-1.2 2.2a1 1 0 00.9 1.5H17m0 0a2 2 0 100 4 2 2 0 000-4z" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </article>
                                 @endforeach
                             @endforeach
                         @endif
@@ -271,7 +329,8 @@
                 </div>
 
                 @if ($produk->isNotEmpty() || (!request()->filled('search') && !request()->filled('status')))
-                    <nav id="catalog-pagination" class="mt-5 flex items-center justify-center gap-1" aria-label="Navigasi katalog">
+                    <nav id="catalog-pagination" class="mt-5 flex items-center justify-center gap-1"
+                        aria-label="Navigasi katalog">
                         <button type="button" data-page-direction="-1"
                             class="flex h-6 items-center justify-center rounded border border-[#e7dfd1] bg-white px-2 text-[8px] text-[#718078] transition hover:border-[#8B1E1E] hover:text-[#8B1E1E]"
                             aria-label="Halaman sebelumnya">
@@ -297,7 +356,7 @@
             </div>
         </section>
 
-        <section class="bg-[#FAF8F2] px-4 pb-7 pt-4 sm:px-6 lg:pb-9">
+        <section class="bg-[#FAF8F2] px-4 pb-7 pt-4 sm:px-6 lg:pb-9 animate-fade-in-up" style="animation-delay: 0.4s">
             <div class="mx-auto max-w-7xl">
                 <div class="mb-3 text-center">
                     <p class="text-[7px] font-bold uppercase tracking-[0.16em] text-[#62805c] sm:text-[9px]">
@@ -367,9 +426,11 @@
                     </article>
                 </div>
 
-                <div class="mt-4 flex flex-col gap-3 rounded-md border border-[#eee8dc] bg-[#fffefa] p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
+                <div
+                    class="mt-4 flex flex-col gap-3 rounded-md border border-[#eee8dc] bg-[#fffefa] p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
                     <div class="max-w-xl">
-                        <p class="flex items-center gap-1 text-[7px] font-semibold uppercase tracking-wide text-[#a42b26] sm:text-[9px]">
+                        <p
+                            class="flex items-center gap-1 text-[7px] font-semibold uppercase tracking-wide text-[#a42b26] sm:text-[9px]">
                             <span aria-hidden="true">✥</span> Ritual Nyala NusaCandle
                         </p>
                         <h2 class="mt-1 font-display text-sm font-medium leading-tight text-[#2C1810] sm:text-lg">
@@ -377,7 +438,8 @@
                         </h2>
                         <p class="mt-1 text-[8px] leading-[1.55] text-[#786e61] sm:text-[10px]">
                             Kami percaya pada kesempurnaan fokus. Lilin kedelai kami dipadukan khusus dengan ekstrak apel
-                            Malang autentik, sementara 10 edisi stiker merayakan kekayaan budaya dan panorama agung Malang Raya.
+                            Malang autentik, sementara 10 edisi stiker merayakan kekayaan budaya dan panorama agung Malang
+                            Raya.
                         </p>
                     </div>
                     <div class="flex shrink-0 items-center justify-end gap-2">
@@ -415,13 +477,13 @@
                 try {
                     const cartKey = 'nusacandle-demo-cart';
                     const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
-                    const validItem = (item) => item
-                        && typeof item.id === 'string'
-                        && typeof item.name === 'string'
-                        && Number.isSafeInteger(item.price)
-                        && item.price >= 0
-                        && Number.isSafeInteger(item.quantity)
-                        && item.quantity > 0;
+                    const validItem = (item) => item &&
+                        typeof item.id === 'string' &&
+                        typeof item.name === 'string' &&
+                        Number.isSafeInteger(item.price) &&
+                        item.price >= 0 &&
+                        Number.isSafeInteger(item.quantity) &&
+                        item.quantity > 0;
                     const product = {
                         id: button.dataset.demoId,
                         name: button.dataset.productName,
@@ -429,9 +491,9 @@
                         quantity: 1
                     };
 
-                    if (!Array.isArray(cart) || !cart.every(validItem)
-                        || !product.id || !product.name
-                        || !Number.isSafeInteger(product.price) || product.price < 0) {
+                    if (!Array.isArray(cart) || !cart.every(validItem) ||
+                        !product.id || !product.name ||
+                        !Number.isSafeInteger(product.price) || product.price < 0) {
                         throw new Error('Data produk demo tidak valid.');
                     }
 
@@ -473,9 +535,9 @@
 
                 const firstItem = (currentPage - 1) * pageSize + 1;
                 const lastItem = Math.min(currentPage * pageSize, total);
-                paginationLabel.textContent = isDemo
-                    ? `Menampilkan ${lastItem} dari ${total} Desain Koleksi Khas Malang`
-                    : `Menampilkan ${firstItem}-${lastItem} dari ${total} produk`;
+                paginationLabel.textContent = isDemo ?
+                    `Menampilkan ${lastItem} dari ${total} Desain Koleksi Khas Malang` :
+                    `Menampilkan ${firstItem}-${lastItem} dari ${total} produk`;
 
                 numbers.replaceChildren();
                 for (let page = 1; page <= pageCount; page += 1) {
@@ -483,9 +545,9 @@
                     button.type = 'button';
                     button.textContent = String(page);
                     button.setAttribute('aria-label', `Halaman ${page}`);
-                    button.className = page === currentPage
-                        ? 'h-6 min-w-6 rounded bg-[#8B1E1E] px-2 text-[10px] font-semibold text-white'
-                        : 'h-6 min-w-6 rounded border border-[#e7dfd1] bg-white px-2 text-[10px] font-semibold text-[#718078] transition hover:border-[#8B1E1E] hover:text-[#8B1E1E]';
+                    button.className = page === currentPage ?
+                        'h-6 min-w-6 rounded bg-[#8B1E1E] px-2 text-[10px] font-semibold text-white' :
+                        'h-6 min-w-6 rounded border border-[#e7dfd1] bg-white px-2 text-[10px] font-semibold text-[#718078] transition hover:border-[#8B1E1E] hover:text-[#8B1E1E]';
                     button.addEventListener('click', () => {
                         currentPage = page;
                         renderPage();
@@ -494,8 +556,8 @@
                 }
 
                 pagination.querySelectorAll('[data-page-direction]').forEach((button) => {
-                    button.disabled = (button.dataset.pageDirection === '-1' && currentPage === 1)
-                        || (button.dataset.pageDirection === '1' && currentPage === pageCount);
+                    button.disabled = (button.dataset.pageDirection === '-1' && currentPage === 1) ||
+                        (button.dataset.pageDirection === '1' && currentPage === pageCount);
                     button.classList.toggle('cursor-not-allowed', button.disabled);
                     button.classList.toggle('opacity-40', button.disabled);
                 });

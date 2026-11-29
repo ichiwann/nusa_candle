@@ -115,7 +115,7 @@
 
             {{-- ===== HEADER ===== --}}
             <nav aria-label="Jejak halaman"
-                class="mb-2 flex flex-wrap items-center gap-1.5 text-[10px] text-[#796d5d] print:hidden">
+                class="mb-2 flex flex-wrap items-center gap-1.5 text-[10px] text-[#796d5d] print:hidden animate-fade-in-up" style="animation-delay: 0.1s">
                 <a href="{{ route('home') }}" class="transition hover:text-[#8B1E1E]">Beranda</a>
                 <span aria-hidden="true">&gt;</span>
                 <a href="{{ route('pembeli.transaksi.index') }}" class="transition hover:text-[#8B1E1E]">Transaksi Saya</a>
@@ -123,7 +123,7 @@
                 <span class="font-semibold text-[#2C1810]">Detail Transaksi ({{ $kodeTransaksi }})</span>
             </nav>
 
-            <header class="mb-4 flex flex-wrap items-start justify-between gap-3">
+            <header class="mb-4 flex flex-wrap items-start justify-between gap-3 animate-fade-in-up" style="animation-delay: 0.2s">
                 <div>
                     <h1 class="font-serif text-2xl font-bold leading-tight text-[#8B1E1E] sm:text-3xl">Detail Pembayaran
                     </h1>
@@ -143,7 +143,7 @@
 
             {{-- ===== BAR SEGMENTED STATUS ===== --}}
             <div
-                class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#e8dfcf] bg-[#fffdf7] px-3 py-2.5 shadow-sm">
+                class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#e8dfcf] bg-[#fffdf7] px-3 py-2.5 shadow-sm animate-fade-in-up" style="animation-delay: 0.4s">
                 <span
                     class="flex h-7 w-7 items-center justify-center rounded-md border border-[#e5dccb] bg-white text-[#796d5d]">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -177,7 +177,7 @@
             </div>
 
             {{-- ===== CARD STATUS + PROGRESS ===== --}}
-            <section class="mb-4 rounded-xl border border-[#eee9df] bg-white p-4 shadow-sm sm:p-5"
+            <section class="mb-4 rounded-xl border border-[#eee9df] bg-white p-4 shadow-sm sm:p-5 animate-fade-in-up" style="animation-delay: 0.6s"
                 aria-labelledby="transaction-status-title">
                 <div class="mb-6 flex items-start gap-3 rounded-lg px-3 py-3 sm:px-4 {{ $statusCardClasses }}">
                     <span
@@ -260,7 +260,7 @@
             </section>
 
             {{-- ===== GRID UTAMA ===== --}}
-            <div class="grid grid-cols-2 items-start gap-4 md:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.85fr)]">
+            <div class="grid grid-cols-2 items-start gap-4 md:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.85fr)] animate-fade-in-up" style="animation-delay: 0.8s">
 
                 {{-- ========== KOLOM KIRI ========== --}}
                 <div class="min-w-0 space-y-4">

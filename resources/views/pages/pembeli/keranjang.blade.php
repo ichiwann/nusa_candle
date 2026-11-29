@@ -20,14 +20,14 @@
     <div class="bg-[#faf7ed]">
         <div class="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
 
-            <header class="mb-6">
+            <header class="mb-6 animate-fade-in-up" style="animation-delay: 0.1s">
                 <h1 class="font-serif text-3xl font-bold leading-tight text-[#8B1E1E] sm:text-4xl">Keranjang Belanja Anda</h1>
                 <p class="mt-1 text-xs text-[#796d5d] sm:text-sm">
                     Periksa kembali pilihan lilin aromaterapi sari apel Malang sebelum melanjutkan pemesanan.
                 </p>
             </header>
 
-            <div class="cart-grid">
+            <div class="cart-grid animate-fade-in-up" style="animation-delay: 0.2s">
 
                 {{-- ================= KOLOM KIRI ================= --}}
                 <div class="min-w-0 space-y-5">
