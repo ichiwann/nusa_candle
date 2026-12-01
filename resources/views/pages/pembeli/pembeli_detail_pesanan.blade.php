@@ -17,7 +17,7 @@
         $progressSteps = [
             [
                 'label' => 'Pesanan Dibuat',
-                'description' => $pesanan->created_at->locale('id')->translatedFormat('d M Y, H:i'),
+                'description' => $pesanan->created_at->locale('id')->translatedFormat('d M Y, H:i') . " WIB",
             ],
             [
                 'label' => 'Pembayaran',
